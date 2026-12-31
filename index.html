@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>出席紀錄 v0.0.6</title>
+<title>出席紀錄 v0.0.7</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;scrollbar-width:none}
 *::-webkit-scrollbar{display:none}
@@ -410,7 +410,7 @@ tr.conflict-row .st-err{color:#b91c1c;font-weight:700}
 
   <div id="namegate">
     <div class="gate-inner">
-      <div class="proto-badge">互動懸疑短篇 · v0.0.6</div>
+      <div class="proto-badge">互動懸疑短篇 · v0.0.7</div>
       <div class="lockcard">
         <div class="lc-app">訊息 · 5C 班群（冇老師）</div>
         <div class="lc-body">5 則新訊息</div>
@@ -890,8 +890,8 @@ let crossAtt=false,crossHw=false,contradictionShown=false,currentPhotoKind='hw',
 let groupPreview='',groupPreviewTime='',dmPreview='',dmPreviewTime='',momPreview='今晚返唔返嚟食飯？煲咗老火湯',momPreviewTime='14:20';
 let tamperedRefs=[];
 let ghostGroupEls=[];
-
-const people={'阿朗':{c:'#e08a3c'},'子晴':{c:'#c9619e'},'家豪':{c:'#5f9e6e'},'朗軒':{c:'#7b61c9'}};
+// 為插嘴嘅班群成員「浩然」、「穎兒」加入專屬頭像顏色
+const people={'阿朗':{c:'#e08a3c'},'子晴':{c:'#c9619e'},'家豪':{c:'#5f9e6e'},'朗軒':{c:'#7b61c9'},'浩然':{c:'#4a90c2'},'穎兒':{c:'#c2a24a'}};
 const memberNames=['阿朗','子晴','家豪','朗軒','浩然','穎兒','子健','嘉欣','柏言','思穎','宇軒','詠兒','卓霖','凱晴','俊杰','曉彤','天朗','芷晴','樂軒','心怡'];
 const memberDailyStatus={
   '阿朗':'打緊機','子晴':'班長 · 整理功課名單','家豪':'數學科長','朗軒':'趕緊數學 12.3',
@@ -1309,37 +1309,40 @@ async function maybeDmGroupReaction(){
   setHint('');
   await runScene(async(sid)=>{
     await pWait(500,sid);
-    if(isStale(sid))return;
-    triggerGlitch();
-    eraseGhostFromGroup();
-    await pWait(650,sid);
+// maybeDmGroupReaction：加入「穎兒」客串，並拉開兩個選項嘅同學反應
     if(isStale(sid))return;
     if(dmScore>0){
       await say('阿朗','你頭先靜咗成兩分鐘，冇事呀嘛？',0,400);
-      await say('子晴','等陣……點解我呢度根本冇見到 +852 入過嚟？成員名單一直都係 21 個人喎……',150,650);
+      await say('子晴','等陣……我呢度根本冇見到 +852 入過嚟',150,620);
     }else{
-      await say('子晴','你靜咗一陣，仲喺度呀嘛？',0,400);
-      await say('阿朗','頭先你係咪話多咗第 22 個人？我呢邊睇成員名單一直得 21 個喎',120,650);
+      await say('子晴','你靜咗一陣，仲喺度呀？',0,400);
+      await say('阿朗','頭先你係咪話多咗人？我呢度睇一直係咁',120,620);
     }
     if(isStale(sid))return;
     setChoices([
-      {label:'佢啱啱私訊咗我，話聽日 07:42 坐我個位，頭先仲喺度出過聲！',send:'佢啱啱私訊咗我！話聽日 07:42 坐我個位，頭先仲喺群入面講過「我喺側門」㗎！',score:1,run:async()=>{
-        await say('阿朗','吓？？你碌上去睇下啦，群入面根本冇人講過呢句喎',0,550);
-        await say('家豪','你唔好再嚇我哋啦，我睇到成員數真係得 21 個人',0,600);
+      {label:'佢私訊我，話聽日 07:42 坐我個位',send:'佢啱啱私訊咗我！話聽日 07:42 坐我個位，頭先仲講過「我喺側門」㗎！',score:1,run:async()=>{
+        await say('阿朗','吓？？你碌上去睇下啦，邊有人講過呢句',0,520);
+        await say('穎兒','？邊個話 22 個人，我呢邊睇一直係 21 個喎',120,620);
+        await say('家豪','你唔好嚇我哋啦，你真係冇發燒？',0,580);
         await scriptMonday();
       }},
-      {label:'等等，佢喺群組入面啲紀錄被抹走晒……',send:'等等，唔好再講住……頭先佢入群嗰條紀錄同句嘢喺我呢度都變咗唔存在。',score:1,run:async()=>{
-        await say('子晴','咩呀……我呢度由頭到尾都冇顯示過有新成員加入……',0,550);
+      {label:'佢喺群組啲紀錄被抹走晒……',send:'等等，唔好再講住……佢頭先入群同句嘢，喺我呢度都變咗唔存在。',score:1,run:async()=>{
+        await say('穎兒','？我呢邊由頭到尾都係 21 個喎',100,560);
+        await say('子晴','……等陣。我係 admin，我開返後台管理通知望一眼先。',160,680);
         await scriptMonday();
       }}
     ]);
   });
 }
 
-/* === 瀏覽器與系統導覽列控制 === */
+/* 修正：移除錯位嘅 setGhostReactionChoices 同多餘括號，還原 popstate 返回鍵監聽 */
 window.addEventListener('popstate',()=>{
   guardActive=false;
-  if(activeLayers.length>0){closeTop();if(activeLayers.length>0)pushGuard()}
+  if(uiLocked){pushGuard();return}
+  if(activeLayers.length){
+    closeTop();
+    if(activeLayers.length)pushGuard();
+  }
 });
 $('nav-back').onclick=()=>{closeTop()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!uiLocked&&!$('inmodal').classList.contains('open'))closeTop()});
@@ -1719,18 +1722,13 @@ $('ghost-remove').onclick=async()=>{
   }finally{uiLocked=false}
 };
 
+/* 修正：於正確位置覆寫成單一預設發送（step 15），唔再保留舊版假選項 */
 function setGhostReactionChoices(){
   if(ghostChoicesShown)return;
   ghostChoicesShown=true;
   clearTimer(ghostTimer);
-  setChoices([
-    {label:'我試咗移出同檢舉佢，系統彈出「權限已被覆寫」！',send:'我啱啱試咗移出同檢舉 +852，系統彈出「權限已被覆寫」，根本郁佢唔到！',score:1,run:async(sid)=>{
-      await scriptGhostTyping(sid);
-    }},
-    {label:'個帳號連名同頭像都冇，到底係點入嚟嘅……',send:'最底個 +852 連名同頭像都載入唔到，撳移出仲話權限被覆寫……',score:1,run:async(sid)=>{
-      await scriptGhostTyping(sid);
-    }}
-  ]);
+  setDraft('我踢唔走佢！彈「權限已被覆寫」');
+  step=15;
 }
 
 $('photoview').onclick=e=>{if(e.target.closest('#photoinfo'))return;closeTop()};
@@ -1982,32 +1980,25 @@ function dmSetChoices(list){
   dmScroll();
 }
 
-async function startDM(sid=gameSession){
-  if(dmStarted)return;
-  dmStarted=true;
-  setHorror(2);
-  await dmSay('你踢唔走我㗎。',200,450,sid);
-  if(isStale(sid))return;
-  updateChatList();
-  showPush('訊息 · 未知號碼','+852','你踢唔走我㗎。','dmsheet',true);
-  setHint('📩 收到來自 +852 嘅新私訊（點此或左上角 ‹ 打開對話）',()=>openLayer('dmsheet'));
-  dmRound1();
-}
+// dmRound1 / dmRound2 / dmRound3 / dmFinish：短句留白、最多 3 選項、按 dmScore 變換臨尾語氣
 function dmRound1(){
   dmSetChoices([
-    {text:'出席紀錄星期三同星期五都係 07:42 側門，係你複製嘅？',score:1,run:async(sid)=>{
-      await dmSay('11月12日係第一次試寫出席；11月14日係完整替代。',0,580,sid);
-      await dmSay('時間一秒唔差，唔係系統壞——係系統需要一條完美到冇人懷疑嘅紀錄。',150,700,sid);
+    {label:'11/12 同 11/14 都係 07:42，係你複製？',send:'出席紀錄星期三同星期五都係 07:42 側門，係你複製嘅？',score:1,run:async(sid)=>{
+      await dmSay('11月12日，試寫。',0,520,sid);
+      await dmSay('11月14日，覆寫完成。',120,620,sid);
+      await dmSay('唔係機壞。紀錄夠完美，先冇人會問。',180,720,sid);
       if(!isStale(sid))dmRound2(sid);
     }},
-    {text:'12.1 同 12.2 都係第二堂 09:14 交，連筆劃角度都 100% 重疊，你點解釋？',score:1,run:async(sid)=>{
-      await dmSay('11月12日先開始試寫出席；但為咗令 11月14日份 12.2 睇落自然，系統連你上星期 11月7日份 12.1 都一齊覆寫成同一個模版。',100,580,sid);
-      await dmSay('連老師都冇留意你上緊堂點解交到相。只要表格齊全，邊個坐喺張檯前面有分別咩？',150,700,sid);
+    {label:'12.1 同 12.2 筆劃完全重疊，點解？',send:'12.1 同 12.2 都係第二堂 09:14 交，筆劃仲 100% 重疊，你點解釋？',score:1,run:async(sid)=>{
+      await dmSay('11月12日，試寫出席。',0,520,sid);
+      await dmSay('11月14日，份 12.2 覆寫完成。',120,620,sid);
+      await dmSay('唔連埋上星期 12.1 改，點會冇人懷疑？',180,740,sid);
       if(!isStale(sid))dmRound2(sid);
     }},
-    {text:'你到底係邊個？點解入到我哋班群？',score:0,run:async(sid)=>{
-      await dmSay('我冇入過嚟。11月12日開始，呢度就一直係 21 個人。',0,620,sid);
-      await dmSay('你唔返學嗰陣，總要有人補返你個位。',180,750,sid);
+    {label:'你到底係邊個？',send:'你到底係邊個？點解入到我哋班群？',score:0,run:async(sid)=>{
+      await dmSay('我冇入過嚟。',0,560,sid);
+      await dmSay('11月12日開始，一直係 21 個人。',140,680,sid);
+      await dmSay('總要有人坐返你個位。',180,740,sid);
       if(!isStale(sid))dmRound2(sid);
     }}
   ]);
@@ -2016,41 +2007,42 @@ function dmRound2(sid){
   let excuseTaunt='';
   if(momAsked){
     excuseTaunt={
-      fever:'你啱啱問過你阿媽啦。連佢都記得你七點幾背好書包出門，額頭一啲都唔熱。',
-      clinic:'你啱啱問過你阿媽啦。星期五佢根本係自己一個去覆診，因為你話趕住返去交數。',
-      game:'你啱啱問過你阿媽啦。朝早八點入房嗰陣張床同書包已經空晒，因為你張證喺側門嘟咗。'
-    }[playerExcuseKey]||'連你屋企人都覺得你一早返咗學，仲有咩好拗？';
+      fever:'你啱啱問過你阿媽。連佢都記得你七點幾背好書包出門。',
+      clinic:'你啱啱問過你阿媽。星期五佢自己一個去覆診，因為你話要交數。',
+      game:'你啱啱問過你阿媽。八點入房嗰陣張床同書包已經空晒。'
+    }[playerExcuseKey]||'連你屋企人都覺得你一早返咗學。';
   }else{
     excuseTaunt={
-      fever:'你話自己星期五發燒瞓覺。但你有冇問過你屋企人，佢哋記唔記得你嗰朝喺唔喺張床度？',
-      clinic:'你話自己星期五陪屋企人覆診。不如你問下你阿媽，嗰朝陪佢去診所嗰個到底係咪你？',
-      game:'你話自己星期五喺房打機。你夠唔夠膽問下屋企人，朝早八點間房入面仲有冇人？'
-    }[playerExcuseKey]||'你話自己星期五冇返學。咁點解冇人發現張檯空咗？';
+      fever:'你話自己發燒瞓覺。不如問下你屋企人，嗰朝你喺唔喺張床度？',
+      clinic:'你話自己陪屋企人覆診。不如問下你阿媽，嗰朝陪佢嗰個係咪你？',
+      game:'你話自己喺房打機。你敢唔敢問屋企人，八點間房仲有冇人？'
+    }[playerExcuseKey]||'你話自己冇返學。咁點解冇人發現張檯空咗？';
   }
   runScene(async(s)=>{
     await dmSay(excuseTaunt,150,700,s);
     if(isStale(s))return;
     const opts=[];
-    if(photoInfoChecked)opts.push({text:'張功課相係 11月14日 09:11 用我部電話影嘅！你點解拎到我部機？',score:2,run:async(s2)=>{
-      await dmSay('因為嗰陣拎住部電話嗰個，系統就認定係你。',150,650,s2);
-      await dmSay('11月17日之後，連你最後少少存在感都會覆寫。',180,780,s2);
+    if(photoInfoChecked)opts.push({label:'張相係我部電話影嘅',send:'張功課相係 11月14日 09:11 用我部電話影嘅！你點拎到我部機？',score:2,run:async(s2)=>{
+      await dmSay('嗰陣拎住電話嗰個，系統就認定係你。',150,650,s2);
+      await dmSay('11月17日之後，連你最後少少痕跡都會覆寫。',180,760,s2);
       if(!isStale(s2))dmRound3(s2);
     }});
-    if(memoRead)opts.push({text:'我備忘錄 07:35 寫低咗「今日唔好返，記住唔好入側門」',score:2,run:async(s2)=>{
+    if(memoRead)opts.push({label:'備忘錄寫住唔好入側門',send:'我備忘錄 07:35 寫低咗「今日唔好返，記住唔好入側門」',score:2,run:async(s2)=>{
       await dmSay('上一次你都喺最後 7 分鐘寫低同一句。',120,650,s2);
-      await dmSay('但只要 07:42 側門讀到一張正常卡，你就會唔記得自己點解唔返。',200,780,s2);
+      await dmSay('只要 07:42 側門讀到卡，你就會唔記得。',200,760,s2);
       if(!isStale(s2))dmRound3(s2);
     }});
-    if(noticeRead)opts.push({text:'校園通告寫明，同一秒出現重複正常拍卡就會鎖定系統並上報校務處！',score:2,run:async(s2)=>{
+    if(noticeRead)opts.push({label:'同秒重複拍卡會上報校務處',send:'校園通告寫明，同一秒重複正常拍卡就會鎖定並上報校務處！',score:2,run:async(s2)=>{
       await dmSay('……你連嗰行細字都睇咗。',180,680,s2);
-      await dmSay('冇用㗎。冇人會喺 07:42 同一個時間出現喺兩個門口。',160,780,s2);
+      await dmSay('冇用。冇人會喺 07:42 企喺兩個門口。',160,760,s2);
       if(!isStale(s2))dmRound3(s2);
     }});
-    opts.push({text:'班入面根本冇一個人記得我星期五個樣！',score:1,run:async(s2)=>{
-      await dmSay('佢哋唔需要記得你個樣。紀錄寫你有到，記憶就會自己補齊。',150,680,s2);
+    // 永遠維持最多 3 個選項，免得手機畫面太迫
+    if(opts.length<3)opts.push({label:'班入面冇人記得我個樣',send:'班入面根本冇一個人記得我星期五個樣！',score:1,run:async(s2)=>{
+      await dmSay('紀錄寫你有到，記憶就會自己補齊。',150,680,s2);
       if(!isStale(s2))dmRound3(s2);
     }});
-    opts.push({text:'……會唔會真係我記錯咗星期五做過咩',score:-1,run:async(s2)=>{
+    if(opts.length<3)opts.push({label:'……係咪我記錯咗',send:'……會唔會真係我記錯咗星期五做過咩',score:-1,run:async(s2)=>{
       await dmSay('係囉。承認咗會輕鬆好多。',100,680,s2);
       if(!isStale(s2))dmRound3(s2);
     }});
@@ -2059,15 +2051,15 @@ function dmRound2(sid){
 }
 function dmRound3(sid){
   dmSetChoices([
-    {text:'系統冇辦法同時認定兩個正常拍卡紀錄——聽日 07:42 我會喺正門當住大家面拍卡！',score:2,run:async(s)=>{
-      await dmSay('你試下囉。如果你仲記得行去正門嘅話。',120,680,s);
+    {label:'07:42 我會喺正門拍卡',send:'系統冇辦法同時認定兩個正常拍卡——聽日 07:42 我會喺正門當住大家面拍卡！',score:2,run:async(s)=>{
+      await dmSay('你試下囉。如果你仲記得行去正門。',120,680,s);
       await dmFinish(s);
     }},
-    {text:'星期一我會企喺側門睇下邊個拍卡',score:1,run:async(s)=>{
+    {label:'我企喺側門睇邊個拍卡',send:'星期一我會企喺側門睇下邊個拍卡',score:1,run:async(s)=>{
       await dmSay('你一行近側門，紀錄就會先寫你正常到校。',120,680,s);
       await dmFinish(s);
     }},
-    {text:'算啦，我唔再查落去',score:-2,run:async(s)=>{
+    {label:'算啦，我唔再查',send:'算啦，我唔再查落去',score:-2,run:async(s)=>{
       await dmSay('咁就啱。聽話會舒服好多。',100,680,s);
       await dmFinish(s);
     }}
@@ -2075,8 +2067,16 @@ function dmRound3(sid){
 }
 async function dmFinish(sid){
   dmDone=true;
-  await dmSay('聽日 07:42，邊個坐你個位？',260,800,sid);
+  if(dmScore>=4){
+    await dmSay('你記住嘅嘢多過上次。',200,720,sid);
+  }else if(dmScore<=0){
+    await dmSay('咁就唔使浪費時間。',180,700,sid);
+  }
   if(isStale(sid))return;
+  await dmSay('聽日 07:42，邊個坐你個位？',260,780,sid);
+  if(isStale(sid))return;
+  /* 私訊結束時同步抹走 +852 喺班群同媒體頁嘅痕跡 */
+  eraseGhostFromGroup();
   $('dm-sub').textContent='最後上線：07:42';
   $('dmhint').textContent='私訊已中斷，請返回 5C 班群。';
   $('dmhint').classList.add('show');
@@ -2105,11 +2105,33 @@ function addGhostMedia(){
 /* === 預載日常對話 === */
 function seedOpeningChat(){
   addMsg('家豪','中文作文寫極都得五百字，救命',false,'15:54',true);
-  addMsg('阿朗','你咪作下啲阿嫲過身故事囉，實夠字數',false,'15:55',true);
+  addMsg('阿朗','你咪作下幫阿婆執橙囉，實夠字數',false,'15:55',true);
   addMsg('子晴','喂唔好亂教人啦，Miss陳好睇得出係咪作㗎',false,'15:57',true);
   addMsg('朗軒','數學12.3仲未郁，聽日朝早返到去先抄得唔得',false,'16:00',true);
-  addMsg('子晴','聽日第一堂收㗎，自己執生',false,'16:01',true);
-  lastSpeaker='';
+}
+
+/* 修正：補回遺失嘅 startDM 函式（啟動 +852 私訊對質） */
+async function startDM(sid){
+  dmStarted=true;
+  dmUnread=0;
+  $('cl-dm').style.display='flex';
+  showPush('訊息 · +852','+852','唔好再問。','dmsheet',true);
+  openLayer('dmsheet');
+  await pWait(400,sid);
+  if(isStale(sid))return;
+  await dmSay('唔好再問。',0,300,sid);
+  if(isStale(sid))return;
+  await dmSay('你試咗踢我。冇用。',140,680,sid);
+  if(isStale(sid))return;
+  dmRound1();
+}
+
+// gaslightChoiceRun：專屬朗軒反常驚悚回覆 + 向上碌跳改偵測
+async function gaslightChoiceRun(s){
+  tamperReviewActive=false;
+  await say('阿朗','邊度有改？',100,560);
+  await say('朗軒','我由頭到尾都係咁講㗎',220,760);
+  await scriptGhostIntro(s);
 }
 
 /* === 滾動監聽：只於第三幕 tamperReviewActive 階段偵測向上核對 === */
@@ -2120,14 +2142,10 @@ chat.addEventListener('scroll',()=>{
     gaslightSpotted=true;
     toast('等等……連上面同學頭先講嘅嘢都全部改晒？！',2800);
     insertDynamicChoice({
-      label:'等陣，點解你哋頭先啲對話全部改晒？！',
-      send:'等陣！我啱啱碌返上去睇，點解你哋頭先話「諗唔起我」嗰幾句全部改晒？！',
+      label:'你哋啲對話全部改晒！',
+      send:'等陣！我啱啱碌返上去睇，你哋頭先啲對話全部改晒！',
       score:2,
-      run:async(sid)=>{
-        tamperReviewActive=false;
-        await say('阿朗','你講咩改晒呀？聊天室點改紀錄呀，你真係冇事呀嘛？',100,620);
-        await scriptGhostIntro(sid);
-      }
+      run:gaslightChoiceRun
     });
   }
 });
@@ -2178,6 +2196,7 @@ function resetGame(){
   $('dmdraft').classList.remove('return-btn');$('dmdraft').textContent='訊息';$('dmdraft').onclick=null;
   $('dmchoices').classList.remove('show');$('dmchoices-wrap').classList.remove('has-more');$('dmpreset').style.display='flex';
   $('ending-receipt').style.display='none';
+  $('att-mon-banner').textContent='偵測到預先寫入紀錄：請點按最底「11月17日（一）」嗰行核對並轉發到班群。';
   setGroupSubTyping('');
   seedMomChat();
   setHint('');$('choices').classList.remove('show');$('choices-wrap').classList.remove('has-more');$('hint').classList.remove('show');
@@ -2228,19 +2247,19 @@ document.querySelectorAll('.cj-btn').forEach(btn=>{
     if(!initPlayerSession())return;
     const mode=btn.dataset.jump;
     playerExcuse='發燒喺屋企瞓咗成日';playerExcuseShort='發燒喺屋企瞓覺';playerExcuseKey='fever';
-    attCompareUnlocked=true;hwCompareUnlocked=true;
-    seedOpeningChat();
-    addSysLine('— 章節直達模式 —');
+// chapter-jump：同步第三幕直達預載對白
     if(mode==='tamper'){
       setHorror(1);noticeRead=true;
       addPhoto('子晴',true,'16:12');
-      const b1=addMsg('子晴','……好奇怪。我淨係記得點名簿有你，但我諗唔起你星期五個樣。',false,'16:15',true);
-      const b2=addMsg('朗軒','我好似真係只記得張檯有人低住頭坐喺度，從來冇見過佢抬頭。',false,'16:16',true);
+      const b1=addMsg('子晴','點名簿有你。',false,'16:15',true);
+      const b2=addMsg('子晴','但我真係諗唔起你星期五個樣。',false,'16:15',true);
+      const b3=addMsg('朗軒','我淨係記得張檯有個人一直低住頭。',false,'16:16',true);
       tamperedRefs=[
-        {bubble:b1,after:'星期五點名簿同座位表都有你，你仲問我借咗支紅筆喎'},
-        {bubble:b2,after:'咪玩啦，上數學堂嗰陣你仲坐喺度寫 12.2 㗎'}
+        {bubble:b1,after:'點名簿同功課名單清清楚楚都有你喎'},
+        {bubble:b2,after:'星期五第一堂你仲舉手交咗回條俾我'},
+        {bubble:b3,after:'咪嚇自己啦，你星期五一直坐喺位度寫 12.2'}
       ];
-      addMsg('家豪','停啦，越講越唔舒服，咁你依家想點',false,'16:17',true);
+      addMsg('家豪','停啦唔好講，你想點',false,'16:17',true);
       updateGuidanceUI();
       setDraft('我星期五冇返學');step=14;
     }else if(mode==='dm'){
@@ -2282,32 +2301,32 @@ sendBtn.onclick=async()=>{
     await pWait(1350,sid,false);
     if(isStale(sid))return;
     triggerGlitch();
+    if(t)t.textContent='我星期五有返學';
     bubble.classList.add('tamper-glow','tampered-bubble');
     bubble.dataset.tampered='1';
-    t.textContent='我▓期五░返學';
-    await wait(170,sid);
-    if(isStale(sid))return;
-    t.textContent='我星期五有返學';
-    const ed=document.createElement('span');ed.className='edited-tag';ed.textContent='已編輯';
-    bubble.querySelector('.meta').prepend(ed);
-    groupPreview='你：我星期五有返學';updateChatList();
-
-    for(const ref of tamperedRefs){
-      await wait(320,sid);
-      if(isStale(sid))return;
-      if(ref.bubble&&ref.bubble.parentNode){
-        ref.bubble.classList.add('tamper-other-glow');
-        const mt=ref.bubble.querySelector('.msgtext');
-        if(mt)mt.textContent=ref.after;
-      }
+    const meta=bubble.querySelector('.meta');
+    if(meta&&!meta.querySelector('.edited-tag')){
+      const tag=document.createElement('span');
+      tag.className='edited-tag';
+      tag.textContent='已編輯';
+      meta.prepend(tag);
     }
-    await pWait(1100,sid,false);
+    tamperedRefs.forEach(ref=>{
+      if(!ref||!ref.bubble)return;
+      const mt=ref.bubble.querySelector('.msgtext');
+      if(mt)mt.textContent=ref.after;
+      ref.bubble.classList.add('tamper-other-glow');
+    });
+    groupPreview='你：我星期五有返學';updateChatList();
+    await pWait(900,sid,false);
     if(isStale(sid))return;
-    uiLocked=false;step=0;
+    step=0;
+    uiLocked=false;
     await runScene(scriptAfterTamper);
     return;
   }
 
+  /* 修正：補回 curStep 宣告並清走 step 13，保留單一發送 step 15 */
   const curStep=step;
   step=0;
   const fn={
@@ -2317,7 +2336,7 @@ sendBtn.onclick=async()=>{
     6:scriptPhoto,
     9:scriptHwReport,
     10:scriptRecall,
-    13:scriptPreTamper
+    15:scriptGhostTyping
   }[curStep];
   if(fn)await runScene(fn);
 };
@@ -2325,8 +2344,7 @@ sendBtn.onclick=async()=>{
 /* === 第一幕：日常與裂縫 === */
 async function script1(sid){
   await say('子晴','數學 12.3、中文作文、仲有英文 past paper',0,550);
-  await say('家豪','中文作文起碼八百字，好彩你問得早仲趕得切',0,600);
-  await say('阿朗','等等，'+myName+'，你星期五唔係有返學咩？做咩仲問嘅',180,850);
+  await say('阿朗','等等，'+myName+'，你星期五唔係有返學咩？做咩仲問嘅',180,800);
   if(isStale(sid))return;
   setDraft('吓？我星期五冇返學喎');step=2;
 }
@@ -2347,7 +2365,7 @@ async function script2(sid){
     {text:'我星期五陪屋企人去覆診，請咗成日假根本冇返過學校',score:1,run:async()=>{
       playerExcuse='陪屋企人去覆診請咗假';playerExcuseShort='陪屋企人去覆診';playerExcuseKey='clinic';
       $('memo-study-body').textContent='數學12.3做晒先，英文past paper聽日對答案。\n（提醒：星期五朝早九點半陪阿媽去門診覆診）';
-      await say('子晴','但係你冇交假紙喎，點名系統又顯示你正常到校',0,600);
+      await say('子晴','但你冇請假喎，系統又寫你有到',0,600);
       await askAtt();
     }},
     {text:'我星期五成日喺房打機偷懶，點可能出現喺課室',score:1,run:async()=>{
@@ -2360,45 +2378,31 @@ async function script2(sid){
 }
 
 async function askAtt(){
-  await say('子晴','唔好齋拗，你自己返主頁開「出席紀錄」app睇下咪知囉',0,650);
-  await say('阿朗','係囉，系統拍卡紀錄唔會呃人㗎嘛',0,520);
+  await say('子晴','唔好齋拗，你自己開出席紀錄睇下囉',0,620);
   startInvestigate(1);
 }
 
 /* === 第二幕：合理化與崩壞 === */
 async function scriptBug(sid){
   attCompareUnlocked=true;
-  await say('家豪','吓……星期三同星期五，都係 07:42 側門？一秒都唔差？',140,680);
-  await say('朗軒','完全一模一樣時間地點，多數係系統 bug 啦，星期三條紀錄複製咗去星期五',140,800);
+  await say('家豪','吓？星期三同星期五都係 07:42 側門？',140,650);
+  await say('朗軒','多數系統 bug 啦，copy 咗上條',140,750);
   if(noticeRead){
-    await say('子晴','啱喎，校園通告都寫住側門部機讀卡唔穩，會重複讀卡',0,700);
+    await say('子晴','係，通告寫咗側門部機讀卡唔穩',0,660);
   }else{
-    await say('子晴','側門部拍卡機星期二好似壞咗，校務處出咗通告話維修緊，可能真係重複讀咗卡',120,700);
+    await say('子晴','側門部機好似真係壞咗，前兩日有出通告',120,660);
   }
-  await say('阿朗','咁就解釋到啦！嚇死我，以為你夢遊返學',0,600);
   if(isStale(sid))return;
-  const bugChoices=[];
-  if(noticeRead){
-    bugChoices.push({text:'我啱啱睇過校園通告，側門部機確實寫住會重複讀卡同延遲',score:1,run:async()=>{
-      await say('朗軒','咁出席嗰行應該真係拍卡機發神經',0,550);
-      await photoIntro();
-    }});
-  }
-  bugChoices.push(
-    {text:'拍卡機壞我明，咁功課呢？功課都係拍卡機幫我交？',score:1,run:async()=>{
-      await say('家豪','……係喎，功課係另一套系統嚟',140,650);
+  setChoices([
+    {text:'拍卡機壞我明，功課點計？',score:1,run:async()=>{
+      await say('家豪','……係喎，功課係另一套系統',140,650);
       await photoIntro();
     }},
-    {text:'邊有咁啱，連老師點名都剔埋我名？',score:1,run:async()=>{
-      await say('子晴','可能Miss見系統顯示你到咗，順手剔咗……但係功課嗰度唔係咁簡單',120,700);
-      await photoIntro();
-    }},
-    {text:'咁可能真係系統出錯，聽日返去問校務處算',score:-1,run:async()=>{
-      await say('子晴','等陣先，功課嗰邊我仲有樣嘢未俾你睇',100,650);
+    {text:'可能真係系統出錯，聽日問校務處算',score:-1,run:async()=>{
+      await say('子晴','等陣，功課嗰邊我仲有樣嘢未俾你睇',100,650);
       await photoIntro();
     }}
-  );
-  setChoices(bugChoices);
+  ]);
 }
 
 async function photoIntro(){
@@ -2414,24 +2418,28 @@ async function photoIntro(){
   addQuote('家豪','話時話，Miss仲讚你今次每一步寫得好工整，啲步驟完全冇跳步');
   await pWait(480,sid);
   if(isStale(sid))return;
-  setDraft('等等，呢份根本唔係我寫嘅');step=6;
+  setDraft('呢份唔係我寫㗎');step=6;
 }
 
+// scriptPhoto：移除法證劇透與教程味；scriptHwReport：加入「浩然」日常插嘴製造反差
 async function scriptPhoto(sid){
   hwCompareUnlocked=true;
-  await say('阿朗','點會唔係你呀，我坐你隔離咁耐，你啲字我一眼認得出',0,600);
-  await say('家豪','你睇清楚啲，你寫「∴」三粒點成日向右歪兼底兩點黐埋，仲有寫變數「x」尾嗰個勾，連步驟排版習慣都一模一樣',180,820);
-  await say('朗軒','唔好話佢，我都覺得係你筆跡喎，只係平時你懶得寫步驟，今次寫得好齊全',0,620);
-  await say('子晴','你入「功課提交」app對下 12.1 同 12.2 啦。對唔住唔記得講，你㩒開頭先張相仲可以睇埋相片詳情，睇下幾時影嘅',120,780);
+  await say('阿朗','點會唔係你，我坐你隔離，你啲字我認得',0,580);
+  await say('家豪','但連你平時啲寫字習慣都一樣喎，我自己都睇唔出假',160,760);
+  await say('朗軒','平時你懶得寫步驟啫，今次齊啲囉',0,600);
+  await say('子晴','唔好意思，你睇埋功課提交 12.1 同 12.2 啦。仲有……嗰張相好似唔止一個地方唔對路',140,760);
   if(isStale(sid))return;
   startInvestigate(2);
 }
 
 async function scriptHwReport(sid){
   setHorror(1);
-  await say('朗軒','……09:14。兩份隔成個禮拜，都係 09:14？',180,750);
-  await say('家豪','等等，09:14 係第二堂上緊數學堂喎！上堂期間點會拎部電話出嚟影相上傳功課，Miss 點解冇捉你？',180,820);
-  await say('阿朗','側門拍卡機壞我信，但功課平台同拍卡機根本唔同系統，冇理由兩邊一齊複製㗎……你不如順手問下屋企人星期五見唔見到你？',180,900);
+  await say('朗軒','……09:14。隔個禮拜都係 09:14？',180,720);
+  await say('家豪','09:14 上緊數學堂喎，邊有可能影相交功課',180,780);
+  await say('浩然','喂你哋兩個點解仲嘈緊，12.3 第 5 題點做',100,680);
+  await pWait(650,sid);
+  if(isStale(sid))return;
+  await say('阿朗','……拍卡機同功課平台唔同系統，冇理由一齊抄。你不如問下屋企人星期五見唔見到你？',180,880);
   if(isStale(sid))return;
   armMomAsk();
   setDraft('我想認真問多一次，你哋星期五真係見到我？');step=10;
@@ -2462,21 +2470,18 @@ async function scriptRecall(sid){
   ]);
 }
 
+// recall2：縮短對白強化恐怖感，並砍走 step 13 多餘停頓直接進入篡改高潮
 async function recall2(sid){
-  const b1=await say('子晴','……好奇怪。我淨係好清楚記得點名簿同名單上面有你。',180,820);
-  const b2=await say('子晴','但我諗唔起你星期五個樣，亦都諗唔起你講過任何一句嘢。',200,880);
-  const b3=await say('朗軒','喂唔好講到咁寒啦……不過我好似真係只記得張檯有人低住頭坐喺度，從來冇見過佢抬頭。',240,960);
+  const b1=await say('子晴','點名簿有你。',160,780);
+  const b2=await say('子晴','但我真係諗唔起你星期五個樣。',200,880);
+  const b3=await say('朗軒','我淨係記得張檯有個人一直低住頭。',240,940);
   tamperedRefs.push(
     {bubble:b1,after:'點名簿同功課名單清清楚楚都有你喎'},
     {bubble:b2,after:'星期五第一堂你仲舉手交咗回條俾我'},
     {bubble:b3,after:'咪嚇自己啦，你星期五一直坐喺位度寫 12.2'}
   );
   if(isStale(sid))return;
-  setDraft('即係你哋根本由頭到尾都冇見過我');step=13;
-}
-
-async function scriptPreTamper(sid){
-  await say('家豪','停啦，越講越唔舒服，咁你依家想點',140,800);
+  await say('家豪','停啦唔好講，你想點',140,780);
   if(isStale(sid))return;
   setDraft('我星期五冇返學');step=14;
 }
@@ -2488,27 +2493,23 @@ async function scriptAfterTamper(sid){
   if(isStale(sid))return;
   tamperReviewActive=true;
   const opts=[
-    {label:'頭先嗰句唔係我打嘅！我明明打「冇返學」！',send:'頭先嗰句唔係我打嘅！我明明打「我星期五冇返學」，係系統改咗我啲字！',score:1,run:async(s)=>{
+    {label:'唔係我打！我打「冇返學」㗎！',send:'唔係我打！我明明打「我星期五冇返學」，係系統改咗我啲字！',score:1,run:async(s)=>{
       tamperReviewActive=false;
-      await say('阿朗','邊有人改到你發出去嘅訊息呀？你自己睇清楚啲啦！',100,680);
+      await say('阿朗','邊有人改到你發出去嘅訊息？你自己睇清楚啲啦',100,660);
       await scriptGhostIntro(s);
     }},
-    {label:'你哋頭先明明話完全諗唔起我！',send:'你哋頭先明明全部話諗唔起我星期五個樣！點解突然反口？',score:1,run:async(s)=>{
+    {label:'你哋頭先明明話諗唔起我',send:'你哋頭先明明話諗唔起我星期五個樣！點解突然反口？',score:1,run:async(s)=>{
       tamperReviewActive=false;
-      await say('子晴','邊有講過呀？上面啲對話紀錄清清楚楚寫晒喺度喎',100,680);
+      await say('子晴','邊有講過……上面紀錄清清楚楚喺度喎',100,660);
       await scriptGhostIntro(s);
     }}
   ];
   if(gaslightSpotted){
     opts.unshift({
-      label:'等陣，點解你哋頭先啲對話全部改晒？！',
-      send:'等陣！我啱啱碌返上去睇，點解你哋頭先話「諗唔起我」嗰幾句全部改晒？！',
+      label:'你哋啲對話全部改晒！',
+      send:'等陣！我啱啱碌返上去睇，你哋頭先啲對話全部改晒！',
       score:2,
-      run:async(s)=>{
-        tamperReviewActive=false;
-        await say('阿朗','你講咩改晒呀？聊天室點改紀錄呀，你真係冇事呀嘛？',100,620);
-        await scriptGhostIntro(s);
-      }
+      run:gaslightChoiceRun
     });
   }
   setChoices(opts);
@@ -2534,9 +2535,9 @@ async function scriptGhostIntro(sid){
 
   await pWait(700,sid);
   if(isStale(sid))return;
-  await say('朗軒','等等……頭先個 +852 係邊個？做咩講句「我喺側門」？',140,700);
-  await say('子晴','喂，唔對路！依家係 22 個成員喎，成班計埋啱啱好 21 個！',160,780);
-  await say('子晴','我係管理員都踢唔走佢，個掣彈系統拒絕。你撳最頂入成員名單拉到最底睇下！',200,820);
+  await say('朗軒','……頭先個 +852 係邊個？「我喺側門」？',140,680);
+  await say('子晴','喂，22 個人喎，成班計埋啱啱好 21 個！',150,720);
+  await say('子晴','我係 admin 都踢佢唔走，你睇成員表最底',180,760);
   if(isStale(sid))return;
   addGhostMedia();
   startInvestigate(3);
@@ -2550,6 +2551,7 @@ async function scriptGhostIntro(sid){
 }
 
 async function scriptGhostTyping(sid){
+  resistScore+=1;
   await say('家豪','連班長都踢唔到？仲彈權限被覆寫？點解會咁㗎',140,700);
   await pWait(650,sid);
   if(isStale(sid))return;
@@ -2569,9 +2571,9 @@ async function scriptMonday(){
   setHorror(3);
   await pWait(1200,sid);
   if(isStale(sid))return;
-  await say('子晴','等等！學校點名系統啱啱彈咗條管理通知俾我',160,650);
-  await say('子晴','聽日星期一嘅點名表，成班 21 個人入面，得你一個已經寫住「正常到校」……',240,880);
-  await say('子晴','依家先星期日下晝，未到星期一呀！你即刻開「出席紀錄」app拉去最底睇下，轉發上嚟！',180,820);
+  await say('子晴','等陣。點名系統啱啱彈咗條通知',140,620);
+  await say('子晴','聽日星期一成班 21 個人，得你一個已經寫住「正常到校」',220,820);
+  await say('子晴','未到星期一呀……你開出席紀錄睇下',160,760);
   if(isStale(sid))return;
   showMondayAnomaly();
   endingArmed=true;
@@ -2603,6 +2605,7 @@ async function ghostSay(text,sid=gameSession){
   groupPreview='+852：'+text;groupPreviewTime=nowStr();updateChatList();
 }
 
+// finale：+852 講完「星期一見」後加入阿朗睇唔到訊息嘅冷場補刀
 async function finale(sid){
   finaleStarted=true;
   const wasResistant=resistScore>0;finaleWasResistant=wasResistant;
@@ -2610,7 +2613,10 @@ async function finale(sid){
   await pWait(800,sid);
   if(isStale(sid))return;
   await ghostSay('星期一見',sid);
-  await pWait(950,sid);
+  await pWait(850,sid);
+  if(isStale(sid))return;
+  await say('阿朗','……你仲喺度打緊？定瞓咗？',140,620);
+  await pWait(500,sid);
   if(isStale(sid))return;
   uiLocked=false;
   renderFinaleChoices(wasResistant);
@@ -2642,40 +2648,50 @@ async function playTrueEndingSheetSequence(sid){
   if(isStale(sid))return;
 
   triggerGlitch();
-  SFX.cardBeep();
   const r2=document.createElement('tr');r2.className='conflict-row';
   r2.innerHTML='<td>11月17日（一）</td><td>07:42</td><td>側門</td><td class="st-err">衝突</td>';
   body.appendChild(r2);
+  $('att-mon-banner').textContent='警告：系統於 07:42 同一秒偵測到雙門口重複正常拍卡，異常已鎖定並自動上報校務處。';
+  $('att-mon-banner').classList.add('show');
   $('sheetbody').scrollTo({top:$('sheetbody').scrollHeight,behavior:'smooth'});
-  showPush('校務通 · 系統警告','偵測到同秒重複拍卡','07:42 正門 / 側門衝突 · 已鎖定側門覆寫並上報校務處',null,true);
-  await wait(1950,sid);
-  if(isStale(sid))return;
-  r2.innerHTML='<td>11月17日（一）</td><td>07:42</td><td>側門</td><td class="st-abs">已撤銷</td>';
-  r2.classList.remove('conflict-row');
-  r1.classList.remove('conflict-row');
-  r1.querySelector('td:last-child').className='st-ok';
-  r1.querySelector('td:last-child').textContent='本人核實';
-  await wait(1150,sid);
+  await wait(2100,sid);
 }
 
+// renderFinaleChoices：按鈕去攻略化（短 label + 完整 send），Ending 1 加入「我唔—」刪字掙扎演出
 function renderFinaleChoices(wasResistant){
-  const complyText=wasResistant?'算啦……我唔想再拗，可能真係我記錯':'算啦，可能真係我記錯';
-  const conflictText='我唔信你哋任何一個人！係咪成班合謀玩我？！';
+  const complySend=wasResistant?'算啦……我唔想再拗，可能真係我記錯':'算啦，可能真係我記錯';
+  const conflictSend='我唔信你哋任何一個人！係咪成班合謀玩我？！';
   /* 與介面 4/4 線索追蹤條完全對齊，不再藏隱藏私訊分數門檻 */
   const trueUnlock=noticeRead&&photoInfoChecked&&memoRead&&crossAtt&&crossHw;
 
   const opts=[
     {
-      label:complyText,
-      send:complyText,
+      label:'算啦，可能真係我記錯',
+      send:complySend,
       score:-2,lock:true,
       run:async(sid)=>{
         uiLocked=true;
         if(wasResistant)await say('子晴','你拗咗成個下晝，最後都係認咗？',100,600);
         else await say('子晴','咁咪好囉，冇事啦，早啲休息',0,600);
+        const struggleText='我唔—';
         const autoText='好，聽日 07:42 見';
         $('choices').classList.remove('show');$('preset').style.display='flex';
         draft.classList.remove('empty');draft.textContent='';sendBtn.disabled=true;
+        for(const ch of Array.from(struggleText)){
+          if(isStale(sid))return;
+          draft.textContent+=ch;
+          playTone(260+Math.random()*60,0.035,'triangle',0.022);
+          await wait(120,sid);
+        }
+        await wait(420,sid);
+        while(draft.textContent.length>0){
+          if(isStale(sid))return;
+          draft.textContent=Array.from(draft.textContent).slice(0,-1).join('');
+          playTone(210,0.025,'sine',0.015);
+          await wait(90,sid);
+        }
+        await wait(520,sid);
+        if(isStale(sid))return;
         for(const ch of Array.from(autoText)){
           if(isStale(sid))return;
           draft.textContent+=ch;
@@ -2699,8 +2715,8 @@ function renderFinaleChoices(wasResistant){
       }
     },
     {
-      label:conflictText,
-      send:conflictText,
+      label:'你哋係咪夾埋玩我？',
+      send:conflictSend,
       score:1,lock:true,
       run:async(sid)=>{
         uiLocked=true;
@@ -2733,7 +2749,7 @@ function renderFinaleChoices(wasResistant){
 
   if(memoRead){
     opts.push({
-      label:'我跟返備忘錄 07:35 寫低嗰句去做——聽日唔好返、唔好行入側門',
+      label:'聽日唔返。唔入側門。',
       send:'我喺自己備忘錄睇到 07:35 寫低咗「今日唔好返，記住唔好入側門」……我聽日唔會再返去。',
       score:1,lock:true,
       run:async(sid)=>{
@@ -2756,7 +2772,7 @@ function renderFinaleChoices(wasResistant){
 
   if(trueUnlock){
     opts.push({
-      label:'聽朝 07:42 你哋全部喺正門等我——我要喺同一秒拍正門卡，迫爆系統嘅覆寫紀錄！',
+      label:'聽朝 07:42，正門見。',
       send:'我睇晒通告、備忘錄、功課相詳情同雙系統異常！系統喺同一秒偵測到重複正常拍卡就會鎖定上報——聽朝 07:42 你哋全部喺正門望住我拍卡！',
       score:3,lock:true,
       run:async(sid)=>{
