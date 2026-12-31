@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>出席紀錄 v0.0.10</title>
+<title>出席紀錄 v0.0.0</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;scrollbar-width:none}
 *::-webkit-scrollbar{display:none}
@@ -484,12 +484,19 @@ tr.merged-done-row .st-ok{color:#1d8a4c;font-weight:700}
 
   <div id="namegate">
     <div class="gate-inner">
-      <div class="proto-badge">互動懸疑短篇 · v0.0.10</div>
+      <div class="proto-badge">互動懸疑短篇 · v0.0.0</div>
       <div class="lockcard">
         <div class="lc-app" id="gate-lc-app">訊息 · 1A 班群（冇老師）</div>
         <div class="lc-body">5 則新訊息</div>
       </div>
       <h1>出席紀錄</h1>
+      <p style="font-size:12px;opacity:.7">v0.0.0 ｜ <a href="#" onclick="document.getElementById('attLog').style.display='block';return false" style="color:inherit;text-decoration:underline">更新日誌</a></p>
+      <div id="attLog" style="display:none;text-align:left;font-size:13px;border:1px solid rgba(128,128,128,.4);border-radius:8px;padding:12px;margin:10px 0">
+        <b>更新日誌</b><br><br>
+        <b>v0.0.0 31/12/2026</b>
+        <ul><li>算是一個可以初期玩的遊戲。</li></ul>
+        <a href="#" onclick="document.getElementById('attLog').style.display='none';return false" style="color:inherit">關閉</a>
+      </div>
       <p>依家係 11 月 16 日星期日下晝。<br>你前日星期五冇返學，聽日星期一要交功課，於是臨急抱佛腳入班群問下有咩功課。<br>首先，你叫咩名？</p>
       <input id="nameinput" maxlength="12" placeholder="輸入你嘅名（例如：軒仔、阿晴）" autocomplete="off">
       <div id="namewarn" style="display:none;color:var(--warn);font-size:13.5px;margin-top:10px"></div>
