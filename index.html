@@ -716,6 +716,33 @@ tr.merged-done-row td{background:#2c3626;color:#e8eef4}
 #genericsheet[data-app="music"] header{background:linear-gradient(90deg,#4a0f22,#8a1f42);border-bottom:2px solid #d94b6b}
 #genericsheet[data-app="phone"] header{background:linear-gradient(90deg,#0d4a2a,#2d9e58);border-bottom:2px solid #5fc98a}
 .search-hit{outline:3px solid #f3d98a!important;outline-offset:2px}
+
+/* === Bugfix round: status/toast/highlight/portal/album/plan/ending === */
+#statusbar{z-index:66}
+#namegate{padding-top:calc(var(--sb) + 18px)}
+#toast{top:calc(var(--sb) + 10px);max-width:min(84%,320px);white-space:normal;overflow:visible;text-overflow:clip;text-align:center;line-height:1.45;padding:7px 14px;border-radius:16px}
+.evidence-hit{outline:3px solid #f3d98a!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(243,217,138,.35),0 0 22px rgba(243,217,138,.55)!important;animation:evidencePulse 1s ease-in-out 3;position:relative;z-index:2}
+@keyframes evidencePulse{0%,100%{box-shadow:0 0 0 3px rgba(243,217,138,.75)}50%{box-shadow:0 0 0 9px rgba(243,217,138,.25)}}
+tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
+.hint-dot{display:none;position:absolute;top:-3px;right:8px;width:11px;height:11px;border-radius:50%;background:#e8b13a;border:2px solid #0e1621;box-shadow:0 0 8px rgba(232,177,58,.8);z-index:3}
+.hint-dot.show{display:block;animation:pulseRing 1.8s infinite}
+.ct-tag{display:inline-block;font-size:10.5px;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px;background:rgba(45,106,79,.18);color:#2d6a4f;font-weight:700}
+.ct-tag.arch{background:rgba(120,100,40,.16);color:#7a6428}
+.portal-news{margin-top:18px}
+.portal-news h3{font-size:13px;letter-spacing:1px;color:#7cc5f5;margin:0 2px 10px}
+.portal-card{background:linear-gradient(180deg,#132a40,#0e2033);border:1px solid #2b4a68;border-left:4px solid #3ea6ff;border-radius:10px;padding:13px 14px;margin-bottom:10px;color:#dbe9f5}
+.portal-card b{display:block;font-size:14.5px;margin-bottom:4px}
+.portal-card p{font-size:12.5px;line-height:1.65;color:#9ab0c4}
+.portal-card .pdate{font-size:11px;color:#6f93b3;letter-spacing:.5px}
+#albumsheet .album-grid{grid-template-columns:repeat(3,1fr);width:100%}
+#albumsheet .album-tile{aspect-ratio:4/3;min-height:0}
+#albumsheet .album-tile img{object-fit:contain;background:#f6f1e4}
+.pair-ctrl{flex-direction:column;align-items:stretch}
+.pair-status{white-space:normal;word-break:break-word;line-height:1.55}
+#planmodal{align-items:flex-start;padding:calc(var(--sb) + 12px) 16px calc(66px + env(safe-area-inset-bottom))}
+#planmodal .modalbox{max-height:100%}
+#ending{justify-content:flex-start;padding:calc(var(--sb) + 16px) 22px calc(66px + env(safe-area-inset-bottom))}
+#ending .modalbox{margin:0 auto}
 </style>
 </head>
 <body>
@@ -925,7 +952,7 @@ tr.merged-done-row td{background:#2c3626;color:#e8eef4}
     <div class="scrollbody">
       <div class="clue-tracker" id="memo-hints-wrap" style="display:none">
         <div><b>證物清單</b></div>
-        <div style="font-size:12.5px;color:#6c5f48;margin-top:2px">✓ 係跨局檔案已記錄，唔使每局重新查；本局查到嘅一樣會打 ✓。未查到嘅唔會寫明係咩。</div>
+        <div style="font-size:12.5px;color:#6c5f48;margin-top:2px">✓ 分兩種：「本局已查」部署先用得；「檔案已記錄」跨局保留，計入調查書／圖鑑，唔代替本局查證。章節直達「完整查證」會預先查好大部份證物，「星期一」就由未查開始。</div>
         <div class="ct-list" id="ct-list"></div>
       </div>
       <div class="card memo-note"><h2>溫習清單 <span class="memo-date">11月15日 22:18</span></h2><p class="memo-preview">數學12.3做晒先，英文past paper……</p><p class="memo-body" id="memo-study-body">數學12.3做晒先，英文past paper聽日對答案，中文作文唔好又拖到星期日晚先趕。</p></div>
@@ -985,6 +1012,13 @@ tr.merged-done-row td{background:#2c3626;color:#e8eef4}
       <button type="button" class="portal-link" data-open-app="sheet">學生出席紀錄<small>拍卡到校紀錄</small></button>
       <button type="button" class="portal-link" data-open-app="hwsheet">功課提交<small>數學科電子相片上傳</small></button>
       <button type="button" class="portal-link" data-open-app="noticesheet">校園通告<small>校務處通告</small></button>
+      <div class="portal-news">
+        <h3>校園消息</h3>
+        <div class="portal-card"><span class="pdate">11月14日 · 校務處</span><b>側門拍卡機 #S-02 維修跟進</b><p>側門讀卡器校準維修期間仍可拍卡，學生請盡量改用正門到校。重複感應紀錄會自動去重合併。</p></div>
+        <div class="portal-card"><span class="pdate">11月13日 · 教務組</span><b>期中測驗時間表已上載</b><p>測驗將於 11 月下旬舉行，時間表同座位表已放上校網。缺席測驗須於三個工作天內遞交醫生證明。</p></div>
+        <div class="portal-card"><span class="pdate">11月12日 · 圖書館</span><b>圖書館延長開放</b><p>測驗前一星期，圖書館開放至晚上八時。借書證遺失請到櫃檯補領。</p></div>
+        <div class="portal-card"><span class="pdate">聽日安排</span><b>11月17日（一）正常上課</b><p>請於 07:50 前拍卡到校。數學練習 12.3 截止時間為早上 08:10。</p></div>
+      </div>
     </div>
   </div>
   <div id="genericsheet" class="sheet">
@@ -1041,11 +1075,11 @@ tr.merged-done-row td{background:#2c3626;color:#e8eef4}
     </div>
     <div class="appgrid">
       <div class="appicon" id="app-chat"><i style="background:#2aabee"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></i><span class="badge" id="badge-chat"></span>訊息</div>
-      <div class="appicon" id="app-att"><i style="background:#25a35a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span class="badge" id="badge-att"></span>出席紀錄</div>
-      <div class="appicon" id="app-hw"><i style="background:#e08a2e"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg></i><span class="badge" id="badge-hw"></span>功課提交</div>
-      <div class="appicon" id="app-notice"><i style="background:#7b61c9"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-5v12L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/></svg></i><span class="badge" id="badge-notice"></span>校園通告</div>
-      <div class="appicon" id="app-memo"><i style="background:#c9a227"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>備忘錄</div>
-      <div class="appicon" id="app-album"><i style="background:linear-gradient(135deg,#3ea6ff,#8b5cf6)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg></i>相簿</div>
+      <div class="appicon" id="app-att"><i style="background:#25a35a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span class="badge" id="badge-att"></span><span class="hint-dot" id="hint-att"></span>出席紀錄</div>
+      <div class="appicon" id="app-hw"><i style="background:#e08a2e"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg></i><span class="badge" id="badge-hw"></span><span class="hint-dot" id="hint-hw"></span>功課提交</div>
+      <div class="appicon" id="app-notice"><i style="background:#7b61c9"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-5v12L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/></svg></i><span class="badge" id="badge-notice"></span><span class="hint-dot" id="hint-notice"></span>校園通告</div>
+      <div class="appicon" id="app-memo"><i style="background:#c9a227"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><span class="hint-dot" id="hint-memo"></span>備忘錄</div>
+      <div class="appicon" id="app-album"><i style="background:linear-gradient(135deg,#3ea6ff,#8b5cf6)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg></i><span class="hint-dot" id="hint-album"></span>相簿</div>
       <div class="appicon" id="app-cam"><i style="background:#4b5a69"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></i>相機</div>
       <div class="appicon" id="app-settings"><i style="background:#5c6b7a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></i>設定</div>
       <div class="appicon" id="app-clock"><i style="background:#26323e"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>時鐘</div>
@@ -1973,9 +2007,9 @@ $('reset-confirm-btn').onclick=()=>{
   photoInfoChecked=false;memoRead=false;momAsked=false;momSharedInGroup=false;tamperOccurred=false;gaslightSpotted=false;wingerSpotted=false;
   hwPhotoSent=false;attCompareUnlocked=false;hwCompareUnlocked=false;tamperReviewActive=false;
   attPairMode=false;attPickedRows=[];resistScore=0;lastSpeaker='';recentApps=['訊息'];
-  finaleStarted=false;finaleWasResistant=false;finaleChoicesShown=false;planWrongCount=0;setCorruption(0);memoWrongCount=0;attitudeHostile=0;attitudeRetreat=0;adminGranted=false;attForwarded=false;hwForwarded=false;script9Started=false;script5Done=false;
+  finaleStarted=false;finaleWasResistant=false;finaleChoicesShown=false;planWrongCount=0;lastPlan=null;planCancelled=false;setCorruption(0);memoWrongCount=0;attitudeHostile=0;attitudeRetreat=0;adminGranted=false;attForwarded=false;hwForwarded=false;script9Started=false;script5Done=false;
   dmStarted=false;dmDone=false;dmUnread=0;dmScore=0;dmPlan='';dmGroupReacted=false;
-  momUnread=0;momAskedReady=false;momLastSpeaker='';
+  momUnread=0;momAskedReady=false;momLastSpeaker='';momPreview='今晚返唔返嚟食飯？煲咗老火湯';momPreviewTime='14:20';
   crossAtt=false;crossHw=false;dmLastSpeaker='';
   tamperedRefs=[];ghostGroupEls=[];ghostRewriteRefs=[];wingerPanicRef=null;pendingForward=null;
   uiLocked=false;step=0;skipBurst=false;scrollCheckTimer=null;
@@ -2106,19 +2140,21 @@ function syncRunUI(){
 function updateClueTracker(){
   const arch=(savedState&&savedState.archive)||{};
   const items=[
-    {label:'《通告一》規則',hint:'校網入面，有啲嘢等緊你簽',got:noticeRead||arch.noticeRead,open:()=>openLayer('noticesheet')},
-    {label:'示範相來源',hint:'有張相，唔係你影嘅',got:photoInfoChecked||arch.photoInfoChecked,open:()=>openLayer('albumsheet')},
-    {label:'07:20 加密備忘錄',hint:'你寫低過啲嘢，而家鎖咗',got:memoRead||arch.memoRead,open:()=>openLayer('memosheet')},
-    {label:'出席紀錄配對',hint:'兩日嘅紀錄，好似撞埋一齊',got:crossAtt||arch.crossAtt,open:()=>openLayer('sheet')},
-    {label:'功課筆跡疊圖',hint:'兩份字跡，疊埋會睇到啲嘢',got:crossHw||arch.crossHw,open:()=>openLayer('hwsheet')},
-    {label:'阿媽證詞',hint:'屋企嗰邊，有人見過「你」出門',got:momAsked||arch.momAsked,open:()=>openLayer('momsheet')},
-    {label:'群組訊息殘留',hint:'改過嘅說話，碌返上去仲有痕',got:!!arch.gaslightSpotted,open:()=>gotoResidual(false)},
-    {label:'退群訊息殘留',hint:'走咗嗰個人，留低咗啲嘢喺群入面',got:!!arch.wingerSpotted,open:()=>gotoResidual(true)}
+    {label:'《通告一》規則',hint:'校網入面，有啲嘢等緊你簽',run:noticeRead,archived:!!arch.noticeRead,open:()=>{openLayer('noticesheet');highlightTarget($('notice-sign-btn'),'《通告一》簽署掣喺呢度')}},
+    {label:'示範相來源',hint:'有張相，唔係你影嘅',run:photoInfoChecked,archived:!!arch.photoInfoChecked,open:()=>{openLayer('albumsheet');highlightTarget($('album-hidden-hw'),'隱藏相片喺呢度')}},
+    {label:'07:20 加密備忘錄',hint:'你寫低過啲嘢，而家鎖咗',run:memoRead,archived:!!arch.memoRead,open:()=>{openLayer('memosheet');highlightTarget($('memo-anomaly'),'加密備忘錄喺呢度')}},
+    {label:'出席紀錄配對',hint:'兩日嘅紀錄，好似撞埋一齊',run:crossAtt,archived:!!arch.crossAtt,open:()=>{openLayer('sheet');highlightAttPair()}},
+    {label:'功課筆跡疊圖',hint:'兩份字跡，疊埋會睇到啲嘢',run:crossHw,archived:!!arch.crossHw,open:()=>{openLayer('hwsheet');highlightTarget($('hwcompare-card'),'筆跡疊圖喺呢度')}},
+    {label:'阿媽證詞',hint:'屋企嗰邊，有人見過「你」出門',run:momAsked,archived:!!arch.momAsked,open:()=>openLayer('momsheet')},
+    {label:'群組訊息殘留',hint:'改過嘅說話，碌返上去仲有痕',run:gaslightSpotted,archived:!!arch.gaslightSpotted,open:()=>gotoResidual(false)},
+    {label:'退群訊息殘留',hint:'走咗嗰個人，留低咗啲嘢喺群入面',run:wingerSpotted,archived:!!arch.wingerSpotted,open:()=>gotoResidual(true)}
   ];
+  items.forEach(it=>{it.got=it.run||it.archived});
   const listEl=$('ct-list');listEl.textContent='';
   items.forEach(it=>{
     const row=document.createElement('div');row.className='ct-row'+(it.got?' got':'');
     const lbl=document.createElement('span');lbl.textContent=(it.got?'✓ ':'○ ')+(it.got?it.label:'未查到嘅證物');
+    if(it.got){const tg=document.createElement('span');tg.className='ct-tag'+(it.run?'':' arch');tg.textContent=it.run?'本局已查':'檔案已記錄';lbl.appendChild(tg)}
     if(!it.got&&it.hint&&hintsOn()){const h=document.createElement('span');h.className='ct-hint';h.textContent=it.hint;lbl.appendChild(h)}
     row.appendChild(lbl);
     if(it.open&&hintsOn()){
@@ -2135,20 +2171,39 @@ function updateClueTracker(){
   const hwDone=crossHw||!!arch.crossHw;
   $('hwcmp-tag').textContent=hwDone?'已核對':'疊圖比對';
   $('hwcmp-tag').classList.toggle('tag-done',hwDone);
+  const runCnt=items.filter(it=>it.run).length,archCnt=items.filter(it=>it.archived).length;
+  $('home-clue-sub').textContent='本局已查 '+runCnt+'/8 · 檔案已記錄 '+archCnt+'/8（部署要本局查過）';
   syncRunUI();
 }
 
+function highlightTarget(el,msg){
+  if(!el)return;
+  sched(()=>{
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.remove('evidence-hit');void el.offsetWidth;el.classList.add('evidence-hit');
+    sched(()=>el.classList.remove('evidence-hit'),3400);
+    if(msg)toast(msg,2000,true);
+  },180);
+}
+function highlightAttPair(){
+  sched(()=>{
+    const rows=$('attBody').querySelectorAll('tr');
+    [rows[0],rows[2]].forEach(r=>{if(r){r.classList.remove('evidence-hit');void r.offsetWidth;r.classList.add('evidence-hit');sched(()=>r.classList.remove('evidence-hit'),3400)}});
+    highlightTarget($('att-pair-btn'),'配對掣喺呢度，兩行金框紀錄就係要對嗰兩行');
+  },180);
+}
 function gotoResidual(isWinger){
   returnToGroup();
   sched(()=>{
     const bubbles=[...chat.querySelectorAll('.tampered-bubble')];
-    const hit=bubbles.find(b=>isWinger?b.dataset.isWinger==='1':b.dataset.isWinger!=='1')||bubbles[0];
+    const hit=bubbles.find(b=>isWinger?b.dataset.isWinger==='1':b.dataset.isWinger!=='1');
     if(hit){
       hit.scrollIntoView({behavior:'smooth',block:'center'});
-      hit.classList.remove('search-hit');void hit.offsetWidth;hit.classList.add('search-hit');
-      sched(()=>hit.classList.remove('search-hit'),2600);
+      hit.classList.remove('evidence-hit');void hit.offsetWidth;hit.classList.add('evidence-hit');
+      sched(()=>hit.classList.remove('evidence-hit'),3400);
+      toast(isWinger?'穎兒退群前嗰句殘留喺呢度，撳佢睇原句':'俾人改過嘅訊息殘留喺呢度，撳佢睇原句',2400,true);
     }else{
-      toast('呢一局未出現殘留，玩到改訊息嗰幕再嚟睇',2200,true);
+      toast(isWinger?'呢一局未出現退群殘留，玩到穎兒退群嗰幕再嚟睇':'呢一局未出現改訊息殘留，玩到對話俾人改嗰幕再嚟睇',2400,true);
     }
   },160);
 }
@@ -2414,6 +2469,13 @@ function updateGuidanceUI(){
   $('badge-att').classList.remove('show');
   $('badge-hw').classList.remove('show');
   $('badge-notice').classList.remove('show');
+  const _hd=hintsOn();
+  const _setDot=(id,on)=>{const d=$(id);if(d)d.classList.toggle('show',!!(_hd&&on))};
+  _setDot('hint-att',!crossAtt&&investigate>=1);
+  _setDot('hint-hw',!crossHw&&investigate>=1);
+  _setDot('hint-notice',!noticeRead&&investigate>=1);
+  _setDot('hint-memo',!memoRead&&investigate>=1);
+  _setDot('hint-album',!photoInfoChecked&&investigate>=1);
   $('att-banner').classList.toggle('show',hintsOn()&&bannerReady&&investigate>=1&&investigate<=2&&!attForwarded&&!attPairMode);
   $('att-mon-banner').classList.toggle('show',hintsOn()&&bannerReady&&endingArmed&&attAnomalyShown&&!mondayInspected);
   $('hw-banner').classList.toggle('show',hintsOn()&&bannerReady&&investigate>=1&&investigate<=2&&!hwForwarded);
@@ -2441,6 +2503,8 @@ function triggerFinaleIfReady(closedIds){
 function openLayer(id){
   if(id==='home')hidePush();
   const el=$(id);el.classList.add('open');
+  el.scrollTop=0;
+  el.querySelectorAll('.scrollbody,#chatlist-body,.dossier-body,#generic-scroll').forEach(sc=>{sc.scrollTop=0});
   if(!activeLayers.includes(id))activeLayers.push(id);
   pushGuard();
   const map={portalsheet:'校網',genericsheet:'App',sheet:'出席紀錄',hwsheet:'功課提交',noticesheet:'校園通告',memosheet:'備忘錄',albumsheet:'相簿',settsheet:'設定',dmsheet:'+852 私訊',momsheet:'阿媽私訊'};
@@ -3500,6 +3564,7 @@ function seedMomCompleted(){
   momAdd('阿媽，我前日星期五朝早係咪出咗門呀？',true,'16:10',true);
   momAdd('出咗門呀，七點幾背住書包，叫你都唔應。你出門之前喺房寫咗啲嘢先走㗎。',false,'16:11',true);
   momAdd('你最近溫書太攰啦，今晚早啲瞓呀。',false,'16:11',true);
+  momPreview='你最近溫書太攰啦，今晚早啲瞓呀。';momPreviewTime='16:11';updateChatList();
   $('momdraft').classList.add('return-btn');
   $('momdraft').textContent=`‹ 返回 ${myClass} 班群`;
   $('momdraft').onclick=returnToGroupFromMom;
@@ -3791,7 +3856,16 @@ function showFinaleChoices(){
       label:'算啦，唔拗住，聽日返到學校先再睇。',
       send:'……唔拗住啦，聽日返到學校先再睇點算。',
       lock:true,
-      run:async s=>{attitudeRetreat++;await triggerEnding1(s,'default')}
+      run:async s=>{
+        attitudeRetreat++;
+        if(lastPlan&&planWrongCount>0){
+          await say('子晴','等陣，你頭先宣布咗嘅計劃呢？就咁取消？佢已經聽到晒喇……',180,680);
+          addGhostGroupMsg('計劃取消咗，個位照樣係我嘅。',false);
+          if(isStale(s))return;
+          planCancelled=true;
+        }
+        await triggerEnding1(s,'default');
+      }
     },
     {
       label:'你哋係咪夾埋玩我？',
@@ -3893,7 +3967,7 @@ async function triggerEnding1(sid,variant='default'){
   await pWait(380,sid,false);if(isStale(sid))return;
   addMsg(myName,'好，聽日 07:42 見',true);setDraft('');
   await pWait(760,sid,false);if(isStale(sid))return;
-  showEnding(1,'正常到校',`第二朝，你冇校鬧鐘，都準時七點半醒咗。\n行到側門讀卡機前面，部機響都冇響，螢幕已經自動顯示：\n\n「${myName}　07:42　正常到校」`,SVG_RECEIPT_1,'default');
+  showEnding(1,'正常到校',(planCancelled?'你宣布咗嘅部署，最後自己取消咗。佢聽到晒，照樣坐定你個位。\n\n':'')+`第二朝，你冇校鬧鐘，都準時七點半醒咗。\n行到側門讀卡機前面，部機響都冇響，螢幕已經自動顯示：\n\n「${myName}　07:42　正常到校」`,planCancelled?makePlanReceipt('部署已取消 · 側門紀錄照常寫入'):SVG_RECEIPT_1,'default');
 }
 
 async function triggerEnding2(sid){
@@ -4007,7 +4081,7 @@ ${clueLine}子晴望住我，叫返我個名。阿朗跟住叫，成班人跟住
 
 /* === 破案行動部署彈窗 === */
 const planState={gate:'',time:'',witness:'',ev:''};
-let lastPlan=null;
+let lastPlan=null,planCancelled=false;
 function makePlanReceipt(note){
   const p=lastPlan||{gate:'side',time:'0742',witness:'alone',ev:''};
   const gateText=p.gate==='front'?'正門':'側門 #S-02';
@@ -4265,9 +4339,9 @@ function resetAndStart(mode='normal'){
   attCompareUnlocked=false;hwCompareUnlocked=false;tamperReviewActive=false;
   attPairMode=false;attPickedRows=[];
   resistScore=0;lastSpeaker='';recentApps=['訊息'];
-  finaleStarted=false;finaleWasResistant=false;finaleChoicesShown=false;planWrongCount=0;setCorruption(0);memoWrongCount=0;attitudeHostile=0;attitudeRetreat=0;adminGranted=false;attForwarded=false;hwForwarded=false;script9Started=false;script5Done=false;
+  finaleStarted=false;finaleWasResistant=false;finaleChoicesShown=false;planWrongCount=0;lastPlan=null;planCancelled=false;setCorruption(0);memoWrongCount=0;attitudeHostile=0;attitudeRetreat=0;adminGranted=false;attForwarded=false;hwForwarded=false;script9Started=false;script5Done=false;
   dmStarted=false;dmDone=false;dmUnread=0;dmScore=0;dmPlan='';dmGroupReacted=false;
-  momUnread=0;momAskedReady=false;momLastSpeaker='';
+  momUnread=0;momAskedReady=false;momLastSpeaker='';momPreview='今晚返唔返嚟食飯？煲咗老火湯';momPreviewTime='14:20';
   crossAtt=false;crossHw=false;dmLastSpeaker='';
   tamperedRefs=[];ghostGroupEls=[];ghostRewriteRefs=[];wingerPanicRef=null;pendingForward=null;
   uiLocked=false;step=0;skipBurst=false;scrollCheckTimer=null;
