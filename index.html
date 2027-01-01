@@ -746,7 +746,7 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
 #ending .modalbox{margin:0 auto}
 
 /* === Round: readable pace/private plan/toast queue === */
-#toast{top:calc(var(--sb) + 64px);z-index:58;pointer-events:none}
+#toast{top:calc(var(--sb) + 10px);left:50%;transform:translateX(-50%);z-index:58;pointer-events:none;border-radius:16px}
 #pushbanner{top:calc(var(--sb) + 64px)}
 .ct-tag{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
 .ct-tag.arch{background:#713f12;color:#fde68a;border:1px solid #eab308}
@@ -1129,7 +1129,7 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
   <div id="home">
     <div class="clockbig" id="homeclock">16:02</div>
     <div class="datebig">11月16日 星期日</div>
-    <div id="home-widget">
+    <div id="home-widget" style="position:absolute;top:calc(var(--sb) + 24px);right:22px;background:none;border:none;backdrop-filter:none;padding:0;margin:0;flex-direction:column;align-items:flex-end;text-align:right">
       <div class="hw-left">
         <div class="hw-loc" id="hw-loc">香港 · 天氣</div>
         <div class="hw-desc" id="hw-desc">多雲，微涼</div>
@@ -2026,12 +2026,12 @@ function renderDossier(){
     </div>`;
   const fullDossierHtml=`
     <div class="dos-true-tag">TRUE ENDING // 內部調查書（四個普通結局＋七項證物）</div>
-    <div class="dos-file">FILE: WY6-AR-85200-FINAL</div>
-    <div class="dos-title">西洋六院異常災害管理局 — 實體「+852（AR-00）」完整調查報告</div>
-    <div class="dos-meta2">核准單位：認知收容處／密等：最高機密（僅限完成全結局者閱覽）<br>涉事學生：${escHtml(myName||'學生')}（${escHtml(myClass)}）</div>
+    <div class="dos-file">FILE: SY6-003</div>
+    <div class="dos-title">西洋六院異常災害管理局 — 實體「+852（SY6-003）」完整調查報告</div>
+    <div style="border:1px solid #3a6ea5;border-radius:10px;padding:10px 12px;margin:10px 0;background:#0d1b2a"><div>危險程度：取代身份</div><div>穩定性：波動</div><div>實體數量：1</div></div><div class="dos-meta2">核准單位：概念異常處／密等：最高機密（僅限完成全結局者閱覽）<br>涉事學生：${escHtml(myName||'學生')}（${escHtml(myClass)}）</div>
     <div class="dossier-card">
       <h3>一、實體鑑定與起源</h3>
-      <p>「+852（編號 AR-00）」唔屬於任何學校、任何班別，冇姓名、冇席位、冇任何登記紀錄。佢本身只係一個靠取代他人維持存在嘅實體，邊度有人長期缺席、俾人遺忘，佢就附身到邊度。今次佢附身嘅，咁啱係本校一名學生。起源不明。</p>
+      <p>「+852（編號 SY6-003）」唔屬於任何學校、任何班別，冇姓名、冇席位、冇任何登記紀錄。佢本身只係一個靠取代他人維持存在嘅實體，邊度有人長期缺席、俾人遺忘，佢就附身到邊度。今次佢附身嘅，咁啱係本校一名學生。起源不明。</p>
     </div>
     <div class="dossier-card">
       <h3>二、取代與認知覆寫機制</h3>
@@ -2788,7 +2788,7 @@ function openGenericApp(kind){
     w.innerHTML=`<div class="ga-wrap"><div class="ga-viewfinder">鏡頭對住課室張檯<br>畫面冇異常</div><button type="button" class="ga-shutter" id="ga-shutter" aria-label="快門"></button><div class="ga-card" style="text-align:center">相片 · 影片 · 全景</div></div>`;
     $('ga-shutter').onclick=()=>toast(horrorLevel>=2?'快門聲之後，畫面閃咗一下':'影咗一張相',1800,true);
   }else if(kind==='clock'){
-    w.innerHTML=`<div class="ga-wrap"><div class="ga-hero" style="background:#000"><div class="ga-big">${nowStr()}</div><div class="ga-sub">11月16日 星期日</div></div><div class="ga-alarm"><div><b>07:42</b><div style="font-size:12.5px;color:#9ab0c4">星期一 · 返學</div></div><div class="toggle on" data-ga-toggle></div></div><div class="ga-alarm"><div><b>07:20</b><div style="font-size:12.5px;color:#9ab0c4">星期五 · 已關閉</div></div><div class="toggle" data-ga-toggle></div></div></div>`;
+    w.innerHTML=`<div class="ga-wrap"><div class="ga-hero" style="background:#000"><div class="ga-big">${nowStr()}</div><div class="ga-sub">11月16日 星期日</div></div><div class="ga-alarm"><div><b>07:42</b><div style="font-size:12.5px;color:#9ab0c4">星期一 · 返學</div></div><div class="toggle" data-ga-toggle></div></div><div class="ga-alarm"><div><b>07:20</b><div style="font-size:12.5px;color:#9ab0c4">每日 · 起身</div></div><div class="toggle on" data-ga-toggle></div></div></div>`;
   }else if(kind==='weather'){
     w.innerHTML=`<div class="ga-wrap"><div class="ga-hero" style="background:linear-gradient(180deg,#2b7ab8,#123a5e)"><div style="font-size:17px">香港</div><div class="ga-big">19°</div><div class="ga-sub">多雲，微涼<br>最高 22° · 最低 17°</div></div><div class="ga-fc"><div>而家<br>☁️<br>19°</div><div>17:00<br>☁️<br>19°</div><div>18:00<br>🌫️<br>18°</div><div>聽朝<br>🌫️<br>17°</div></div><div class="ga-card">聽朝有薄霧，側門一帶能見度低。</div></div>`;
   }else if(kind==='calc'){
@@ -2799,7 +2799,7 @@ function openGenericApp(kind){
       if(k==='C')expr='';
       else if(k==='⌫')expr=expr.slice(0,-1);
       else if(k==='='){try{const v=Function('return ('+expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100')+')')();expr=String(Math.round(v*1e10)/1e10)}catch(e){expr=''}}
-      else expr+=k;
+      else if('÷×−+'.includes(k)){if(expr&&'÷×−+'.includes(expr.slice(-1)))expr=expr.slice(0,-1)+k;else if(expr)expr+=k;}else expr+=k;
       d.textContent=expr||'0';
     });
   }else if(kind==='music'){
