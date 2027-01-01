@@ -812,7 +812,7 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
 .plan-scroll-hint{position:static;pointer-events:none;margin-top:2px}
 #toast{max-width:min(62%,240px)}
 </style>
-<!-- build-marker: ar-20270102-0046-q8r2 -->
+<!-- build-marker: ar-20270102-0102-t3w8 -->
 </head>
 <body>
 <div id="phone">
@@ -3544,10 +3544,7 @@ async function scriptGhostJoin(sid=gameSession){
   await say('子晴','唔得，我管理列表根本見唔到佢，踢唔走。',100,520);
   adminGranted=true;renderMembers();
   await say('子晴','我俾咗管理員權限在場大家，你哋都試下踢佢走。',100,520);
-  const zAdminCheck=await say('子晴','點解個個都踢唔到佢……',100,520);
-  ghostRewriteRefs=[
-    {el:zAdminCheck,orig:'點解個個都踢唔到佢……',newText:'冇事啦，群組成員表一直都好正常喎'}
-  ];
+  ghostRewriteRefs=[];
   if(isStale(sid))return;
   investigate=3;updateGuidanceUI();
   setHint('');
@@ -3590,6 +3587,11 @@ async function scriptAfterGhostAttempt(sid,playerBubble=null){
     const origP=playerBubble.querySelector('.msgtext')?.textContent||'';
     ghostRewriteRefs.push({el:playerBubble,orig:origP,newText:'冇事冇事，頭先部機卡住咗啫'});
   }
+  const aKick=await say('阿朗','我都踢唔到，撳落去乜反應都冇。',100,500);
+  const kKick=await say('家豪','我呢邊管理頁根本見唔到佢。',100,500);
+  const wKick=await say('穎兒','我都唔得，佢仲喺度。',100,480);
+  const zAdminCheck=await say('子晴','點解個個都踢唔到佢……',140,560);
+  ghostRewriteRefs.push({el:aKick,orig:'我都踢唔到，撳落去乜反應都冇。',newText:'我部機頭先卡咗一下啫，冇事。'},{el:kKick,orig:'我呢邊管理頁根本見唔到佢。',newText:'管理頁好正常呀，冇陌生人。'},{el:wKick,orig:'我都唔得，佢仲喺度。',newText:'冇事啦，群入面一直都係我哋幾個人。'},{el:zAdminCheck,orig:'點解個個都踢唔到佢……',newText:'冇事啦，群組成員表一直都好正常喎'});
   const adminNote=Number(myGrade)>=2?'我做咗咁耐 admin':'我由開學做到依家 admin';
   const zAdmin2=await say('子晴',`……${adminNote}，第一次見連管理頁都見唔到人。`,140,600);
   const aHack=await say('阿朗','喂你部機係咪俾人 hack 咗',0,460);
@@ -3599,7 +3601,8 @@ async function scriptAfterGhostAttempt(sid,playerBubble=null){
     {el:aHack,orig:'喂你部機係咪俾人 hack 咗',newText:'咪自己嚇自己啦'},
     {el:kAdmin,orig:'成員表有佢，管理頁冇佢……咁佢算唔算喺群入面？',newText:'成員表好正常呀，唔好諗咁多啦'}
   );
-  await say('穎兒','唔好搞啦，我唔敢再望個成員表……',0,460);
+  const wPanic2=await say('穎兒','唔好搞啦，我唔敢再望個成員表……',0,460);
+  ghostRewriteRefs.push({el:wPanic2,orig:'唔好搞啦，我唔敢再望個成員表……',newText:'好啦唔搞喇，大家繼續做功課啦。'});
   if(isStale(sid))return;
   renderMembers();
   await pWait(620,sid,true);if(isStale(sid))return;
