@@ -311,7 +311,7 @@ tr.merged-done-row .st-ok{color:#1d8a4c;font-weight:700}
 .toggle.on{background:#25d366}
 .toggle.on:after{left:22px}
 .pace-pills{display:flex;gap:6px}
-.pace-pill{background:#1b2938;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12.5px;cursor:pointer}
+.pace-pill{background:#1b2938;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer}
 .pace-pill.on{background:rgba(42,171,238,.2);border-color:var(--accent);color:#fff;font-weight:600}
 .btn-danger-ghost{width:100%;background:rgba(120,36,36,.24);border:1px solid rgba(224,82,82,.42);color:#f7a7a2;border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
 .btn-danger-ghost:active{background:rgba(120,36,36,.4)}
@@ -500,19 +500,18 @@ tr.merged-done-row .st-ok{color:#1d8a4c;font-weight:700}
 .dos-ev-item.got .dos-ev-title{color:#91ebb6}
 
 /* 開場輸入頁（首局零劇透） */
-#namegate{position:absolute;inset:0;background:linear-gradient(170deg,#09121c,#0f1e2e);z-index:65;display:flex;flex-direction:column;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
-.gate-inner{margin:auto 0;display:flex;flex-direction:column}
-.proto-badge{align-self:flex-start;background:rgba(143,163,181,.12);border:1px solid rgba(143,163,181,.24);color:#b2c4d4;font-size:11.5px;padding:4px 10px;border-radius:99px;margin-bottom:14px;letter-spacing:.4px}
-.lockcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:13px 16px;margin-bottom:18px;backdrop-filter:blur(10px)}
-.lockcard .lc-app{font-size:11.5px;color:#9db4c8;letter-spacing:.8px}
-.lockcard .lc-body{font-size:14.5px;margin-top:3px;color:#e6eff7}
-#namegate h1{font-size:34px;margin-bottom:8px;letter-spacing:6px;font-weight:600}
-#namegate p{color:#a8bccf;font-size:14.5px;line-height:1.7;margin-bottom:16px}
-#nameinput{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;color:var(--text);width:100%;outline:none}
-#nameinput:focus{border-color:var(--accent)}
-.pace-box{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#namegate{position:absolute;inset:0;background:radial-gradient(120% 55% at 50% 0%,rgba(42,171,238,.14),rgba(42,171,238,0) 60%),linear-gradient(170deg,#09121c,#0f1e2e);z-index:65;display:flex;flex-direction:column;overflow-y:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+.gate-inner{margin:auto;width:100%;max-width:400px;display:flex;flex-direction:column}
+#namegate h1{position:relative;font-size:42px;line-height:1.15;margin:4px 0 22px;padding-bottom:16px;letter-spacing:10px;font-weight:700;color:var(--text)}
+#namegate h1::after{content:'';position:absolute;left:2px;bottom:0;width:46px;height:3px;border-radius:99px;background:var(--accent)}
+.gate-card{background:rgba(23,33,43,.72);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+#namegate .gate-intro{color:#a8bccf;font-size:15px;line-height:1.75;margin-bottom:18px}
+.gate-label{display:block;font-size:12.5px;letter-spacing:1px;color:var(--muted);margin-bottom:8px}
+#nameinput{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:16px;color:var(--text);width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+#nameinput:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(42,171,238,.18)}
+.pace-box{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pace-box span{font-size:13px;color:#a8bccf}
-.class-box{margin-top:14px;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(143,163,181,.18);border-radius:12px;padding:10px 12px}
+.class-box{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .class-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#a8bccf}
 #class-preview{background:rgba(42,171,238,.18);border:1px solid rgba(42,171,238,.5);color:#fff;font-weight:700;padding:2px 9px;border-radius:99px;font-size:12.5px;letter-spacing:.5px}
 .class-row{display:flex;align-items:center;gap:8px}
@@ -520,17 +519,40 @@ tr.merged-done-row .st-ok{color:#1d8a4c;font-weight:700}
 .class-pills{display:grid;gap:6px;flex:1}
 #class-grade-pills{grid-template-columns:repeat(6,1fr)}
 #class-sec-pills{grid-template-columns:repeat(4,1fr)}
-.class-pill{background:#1b2938;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:7px 0;font-size:13px;font-weight:600;cursor:pointer;text-align:center}
+.class-pill{background:#1b2938;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:9px 0;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
 .class-pill.on{background:rgba(42,171,238,.22);border-color:var(--accent);color:#fff}
-#start{margin-top:16px;background:var(--accent);border:none;color:#fff;border-radius:12px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;width:100%}
+#start{margin-top:18px;background:var(--accent);border:none;color:#fff;border-radius:14px;padding:16px;font-size:17px;font-weight:700;letter-spacing:1px;cursor:pointer;width:100%;box-shadow:0 10px 24px rgba(42,171,238,.28)}
 #start:active{opacity:.9}
 
-.gate-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
-.gp-pill{font-size:11.5px;padding:4px 10px;border-radius:99px;background:rgba(143,163,181,.1);border:1px solid rgba(143,163,181,.24);color:#8fa3b5;font-weight:500}
-.gp-pill.got{background:rgba(42,171,238,.18);border-color:rgba(42,171,238,.55);color:#cfefff;font-weight:600}
-.gp-pill.true-got{background:rgba(95,201,138,.22);border-color:#5fc98a;color:#e6fff0;font-weight:700}
+.gate-footer{margin-top:24px;padding-top:16px;border-top:1px solid rgba(143,163,181,.2);text-align:center}
+.gate-stats{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12.5px;letter-spacing:1px;color:#9cb3c9}
+#gate-endings-btn{background:none;border:none;padding:4px 2px;font:inherit;color:#cfefff;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gate-stats-sep{opacity:.5}
+#attlog-modal{position:absolute;inset:0;background:rgba(0,0,0,.72);z-index:80;display:none;align-items:center;justify-content:center;padding:22px}
+#attlog-modal.open{display:flex}
+.attlog-box{position:relative;background:#16222f;border:1px solid #30455a;border-radius:18px;padding:20px 18px;width:100%;max-width:348px;max-height:calc(100% - 24px);overflow-y:auto;color:#e8eef4;text-align:left}
+.attlog-box h2{font-size:16px;margin-bottom:10px}
+.attlog-body{font-size:13px;line-height:1.65;color:#a8bccf;min-height:24px}
+#attlog-close{position:absolute;top:10px;right:12px;background:none;border:none;color:#9cb3c9;font-size:22px;line-height:1;cursor:pointer;padding:4px}
+#endings-modal{position:absolute;inset:0;background:rgba(0,0,0,.78);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+#endings-modal.open{display:flex}
+.endings-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 18px;width:100%;max-width:390px;max-height:calc(100% - 24px);overflow-y:auto;color:var(--text)}
+.endings-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.endings-head h2{font-size:21px;letter-spacing:2px;color:var(--text);font-weight:600}
+#endings-count{font-size:12.5px;letter-spacing:1px;color:var(--muted);white-space:nowrap}
+#endings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ending-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:118px}
+.ending-card.got{border-color:var(--accent)}
+.ending-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ending-card-title{font-size:16px;font-weight:600;line-height:1.4}
+.ending-card-state{font-size:11.5px;white-space:nowrap;color:var(--muted);padding-top:3px}
+.ending-card.got .ending-card-state{color:var(--accent)}
+.ending-card p{font-size:13px;line-height:1.6;color:#a8bccf}
+#endings-close{display:block;width:100%;margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
+.gate-version{font-size:12px;opacity:.76;margin:14px 0 0}
+.gate-version a{color:inherit;text-decoration:underline}
 .dossier-unlock-btn{margin-top:12px;width:100%;border:1px solid rgba(95,201,138,.6);background:linear-gradient(135deg,rgba(24,69,48,.92),rgba(19,52,41,.92));color:#e6fff0;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;cursor:pointer}
-#gate-progress{margin-top:10px;text-align:center;font-size:12.5px;color:#9cb3c9;min-height:18px;line-height:1.5}
+#gate-progress{margin-top:10px;text-align:center;font-size:12.5px;color:#9cb3c9;line-height:1.5}
 #chapter-jump{display:none;margin-top:14px;padding-top:12px;border-top:1px solid rgba(143,163,181,.2)}
 #chapter-jump.show{display:block}
 .cj-title{font-size:12px;color:#9cb3c9;margin-bottom:8px;letter-spacing:.8px}
@@ -575,22 +597,10 @@ tr.merged-done-row .st-ok{color:#1d8a4c;font-weight:700}
 
   <div id="namegate">
     <div class="gate-inner">
-      <div class="proto-badge">互動懸疑推理 · v0.0.1-alpha</div>
-      <div class="lockcard">
-        <div class="lc-app" id="gate-lc-app">訊息 · 1A 班群（冇老師）</div>
-        <div class="lc-body">4 則新訊息</div>
-      </div>
       <h1>出席紀錄</h1>
-      <p style="font-size:12px;opacity:.76">v0.0.1-alpha ｜ <a href="#" onclick="const el=document.getElementById('attLog');el.style.display=el.style.display==='block'?'none':'block';return false" style="color:inherit;text-decoration:underline">更新日誌</a></p>
-      <div id="attLog" style="display:none;text-align:left;font-size:12.5px;line-height:1.6;border:1px solid rgba(143,163,181,.36);background:rgba(14,22,33,.65);border-radius:10px;padding:12px;margin:0 0 12px">
-        <b>更新日誌</b><br><br>
-        <b>v0.0.1-alpha（01/01/2027）</b>
-        <ul style="padding-left:18px;margin-top:4px">
-          <li>第一個可供正常測試的版本。</li>
-        </ul>
-        <div style="margin-top:8px"><a href="#" onclick="document.getElementById('attLog').style.display='none';return false" style="color:#9ed7fa">關閉</a></div>
-      </div>
-      <p>依家係 11 月 16 日星期日下晝。<br>你前日星期五冇返學，聽日星期一要交功課，於是臨急抱佛腳入班群問下有咩功課。<br>首先，你叫咩名？</p>
+      <div class="gate-card">
+      <p class="gate-intro">依家係 11 月 16 日星期日下晝。<br>你前日星期五冇返學，聽日星期一要交功課，於是臨急抱佛腳入班群問下有咩功課。<br>首先，你叫咩名？</p>
+      <label class="gate-label" for="nameinput">姓名</label>
       <input id="nameinput" maxlength="12" placeholder="輸入你嘅名（例如：軒仔、阿晴）" autocomplete="off">
       <div id="namewarn" style="display:none;color:var(--warn);font-size:13.5px;margin-top:10px"></div>
       <div class="class-box" id="class-picker">
@@ -627,10 +637,8 @@ tr.merged-done-row .st-ok{color:#1d8a4c;font-weight:700}
           <button type="button" class="pace-pill" data-pace="fast">快速</button>
         </div>
       </div>
-      <button id="start">解鎖入班群</button>
-      <div id="gate-pills" class="gate-pills" aria-label="結局紀錄"></div>
-      <button type="button" id="gate-dossier-btn" class="dossier-unlock-btn" style="display:none">查閱內部調查書（檔案已解密）</button>
-      <div id="gate-progress"></div>
+      </div>
+      <button id="start">進入遊戲</button>
       <div id="chapter-jump">
         <div class="cj-title">紀錄回放（快速切入時間點）</div>
         <div class="cj-grid">
@@ -641,6 +649,35 @@ tr.merged-done-row .st-ok{color:#1d8a4c;font-weight:700}
         </div>
       </div>
       <button type="button" id="gate-reset-btn">格式化存檔（重設所有結局與進度）</button>
+      <div class="gate-footer">
+        <div class="gate-stats">
+          <button type="button" id="gate-endings-btn" aria-haspopup="dialog">ENDINGS: 0/4</button>
+          <span class="gate-stats-sep">|</span>
+          <span id="gate-decrypt">DECRYPT: 0/8</span>
+        </div>
+        <div id="gate-progress"></div>
+        <button type="button" id="gate-dossier-btn" class="dossier-unlock-btn" style="display:none">查閱內部調查書（檔案已解密）</button>
+        <p class="gate-version">v0.0.1-alpha ｜ <a href="#" id="attlog-open">更新日誌</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="attlog-modal" role="dialog" aria-modal="true" aria-label="更新日誌">
+    <div class="attlog-box">
+      <button type="button" id="attlog-close" aria-label="關閉">×</button>
+      <h2>更新日誌</h2>
+      <div class="attlog-body"></div>
+    </div>
+  </div>
+
+  <div id="endings-modal" role="dialog" aria-modal="true" aria-label="結局圖鑑">
+    <div class="endings-box">
+      <div class="endings-head">
+        <h2>結局圖鑑</h2>
+        <span id="endings-count">ENDINGS: 0/4</span>
+      </div>
+      <div id="endings-grid"></div>
+      <button type="button" id="endings-close">關閉</button>
     </div>
   </div>
 
@@ -1490,7 +1527,6 @@ function applyClassUI(){
   document.querySelectorAll('#class-grade-pills .class-pill').forEach(b=>b.classList.toggle('on',b.dataset.grade===myGrade));
   document.querySelectorAll('#class-sec-pills .class-pill').forEach(b=>b.classList.toggle('on',b.dataset.sec===mySec));
   $('class-preview').textContent=myClass;
-  $('gate-lc-app').textContent=`訊息 · ${myClass} 班群（冇老師）`;
   $('chat-avatar').textContent=myClass;
   $('chat-group-name').textContent=`${myClass} 班群（冇老師）`;
   $('group-avatar').textContent=myClass;
@@ -1740,7 +1776,8 @@ $('reset-confirm-btn').onclick=()=>{
   myGrade='1';mySec='A';myName='';
   $('nameinput').value='';
   $('namewarn').style.display='none';
-  $('attLog').style.display='none';
+  $('attlog-modal').classList.remove('open');
+  $('endings-modal').classList.remove('open');
 
   dialogueBusy=0;
   clockMin=16*60+2;msgTickCount=0;dmStartClockMin=0;battery=87;horrorLevel=0;
@@ -2140,8 +2177,8 @@ function setHint(text,clickableFn=null){
   const h=$('hint');clearTimer(hintTimer);
   h.classList.remove('show','clickable-hint');h.onclick=null;
   if(clickableFn&&text){
-    h.textContent=text;h.classList.add('show','clickable-hint');
-    h.onclick=clickableFn;return;
+    /* 不再顯示大型提示條，玩家自行按對話與主頁徽章探索 */
+    return;
   }
   if(text){
     h.textContent=text;h.classList.add('show');return;
@@ -3186,7 +3223,7 @@ function showMomQuestionChoice(allowDefer=true){
       if(!o.ask){
         momAdd('仲差少少，陣間出嚟食飯',true);
         await pWait(600,gameSession,true);
-        momAdd('好啦，餓就出嚟先，問完功課仲有啲嘢想問我可以隨時搵我。',false);
+        momAdd('好啦，餓就出嚟先。',false);
         showMomQuestionChoice(false);
         return;
       }
@@ -3217,14 +3254,12 @@ function showMomQuestionChoice(allowDefer=true){
 function armMomAsk(silent=false){
   if(momAskedReady)return;
   momAskedReady=true;
-  momAdd('今晚七點開飯，聽日要交嘅功課做晒未？',false,null,silent);
+  /* 阿媽不再主動傳訊息；玩家自行入阿媽對話，先會見到提問選項 */
   showMomQuestionChoice(true);
-  if(!silent)showPush('訊息 · 阿媽','阿媽','今晚七點開飯，聽日要交嘅功課做晒未？','momsheet',false);
 }
 function seedMomCompleted(){
   momAskedReady=true;
   momAsked=true;
-  momAdd('今晚七點開飯，聽日要交嘅功課做晒未？',false,'16:09',true);
   momAdd('阿媽，我前日星期五係咪發燒成日喺屋企瞓覺冇返學呀？',true,'16:10',true);
   momAdd('發咩燒呀？你星期五朝早七點幾唔係背住書包自己出咗門咩？我叫你食早餐你都唔應，低住頭行得好快……',false,'16:11',true);
   momAdd('你最近溫書太攰啦，今晚早啲瞓呀。',false,'16:11',true);
@@ -3882,28 +3917,34 @@ function updateGateProgress(){
   const archCnt=getArchiveCount();
   const archMax=ARCHIVE_KEYS.length;
   const vCnt=(savedState&&Array.isArray(savedState.ending1Variants))?savedState.ending1Variants.length:0;
-  const pills=$('gate-pills');pills.textContent='';
-  if(anyEnding){
-    NORMAL_ENDINGS.forEach(id=>{
-      const sp=document.createElement('span');
-      sp.className='gp-pill'+(arr.includes(id)?' got':'');
-      sp.textContent=arr.includes(id)?`結局 ${id} ✓`:`結局 ${id}`;
-      pills.appendChild(sp);
-    });
-    if(gotTrue){
-      const tPill=document.createElement('span');
-      tPill.className='gp-pill true-got';
-      tPill.textContent='結局 5 ✓';
-      pills.appendChild(tPill);
-    }
-    const vText=vCnt>0?` · 結局 1 變體 ${vCnt}/5`:'';
-    $('gate-progress').textContent=`已記錄結局 ${arr.length} / 5${vText} · 調查檔案 ${archCnt} / ${archMax}`;
-  }else{
-    $('gate-progress').textContent='';
-  }
+  const ENDING_CARDS={
+    1:{title:'正常到校',desc:'07:42，側門，正常到校。'},
+    2:{title:'已移出群組',desc:'群組唔見咗，成員一個都冇少。'},
+    3:{title:'07:42',desc:'冇出過門，紀錄照樣出現。'},
+    4:{title:'側門之下',desc:'同一部機，自動去重合併。'}
+  };
+  const grid=$('endings-grid');grid.textContent='';
+  NORMAL_ENDINGS.forEach(id=>{
+    const got=arr.includes(id);
+    const card=document.createElement('div');
+    card.className='ending-card'+(got?' got':'');
+    card.innerHTML=`<div class="ending-card-top"><span class="ending-card-title">${got?ENDING_CARDS[id].title:'？？？'}</span><span class="ending-card-state">${got?'已記錄':'未記錄'}</span></div><p>${got?ENDING_CARDS[id].desc:'呢個結局仲未出現過。'}</p>`;
+    grid.appendChild(card);
+  });
+  $('endings-count').textContent=`ENDINGS: ${getNormalCount(arr)}/4`;
+  const vText=vCnt>0?` · 結局 1 變體 ${vCnt}/5`:'';
+  $('gate-endings-btn').textContent=`ENDINGS: ${getNormalCount(arr)}/4`;
+  $('gate-decrypt').textContent=`DECRYPT: ${archCnt}/${archMax}`;
+  $('gate-progress').textContent=vCnt>0?`結局 1 變體 ${vCnt}/5`:'';
   $('gate-dossier-btn').style.display=gotTrue?'block':'none';
   $('chapter-jump').classList.toggle('show',anyEnding);
 }
+$('gate-endings-btn').onclick=()=>$('endings-modal').classList.add('open');
+$('endings-close').onclick=()=>$('endings-modal').classList.remove('open');
+$('endings-modal').addEventListener('click',e=>{if(e.target.id==='endings-modal')e.currentTarget.classList.remove('open')});
+$('attlog-open').onclick=e=>{e.preventDefault();$('attlog-modal').classList.add('open')};
+$('attlog-close').onclick=()=>$('attlog-modal').classList.remove('open');
+$('attlog-modal').addEventListener('click',e=>{if(e.target.id==='attlog-modal')e.currentTarget.classList.remove('open')});
 
 function showEnding(num,title,text,receiptURI=null,e1Variant=null){
   const eid=normalizeEndingId(num)||1;
@@ -3940,17 +3981,21 @@ function showEnding(num,title,text,receiptURI=null,e1Variant=null){
 function ensureName(){
   const raw=$('nameinput').value.trim();
   if(!raw){
+    /* 冇入名：先填預設名「小明」並講明，玩家再撳多一次先入到去 */
+    $('nameinput').value='小明';
+    myName='小明';
     $('namewarn').style.display='block';
-    $('namewarn').textContent='先輸入你嘅名（或者直接用預設「阿明」）。';
-    $('nameinput').value='阿明';
-    myName='阿明';
-  }else{
-    $('namewarn').style.display='none';
-    myName=raw;
+    $('namewarn').textContent='冇入名，預設用「小明」。再撳多一次先入到去。';
+    $('nameinput').focus();
+    $('nameinput').select();
+    return false;
   }
+  $('namewarn').style.display='none';
+  myName=raw;
+  return true;
 }
 function resetAndStart(mode='normal'){
-  ensureName();
+  if(!ensureName())return;
   applyClassUI();
   ensureAudio();
   gameSession++;
