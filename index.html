@@ -812,7 +812,7 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
 .plan-scroll-hint{position:static;pointer-events:none;margin-top:2px}
 #toast{max-width:min(62%,240px)}
 </style>
-<!-- build-marker: ar-20270102-0001-m7k4 -->
+<!-- build-marker: ar-20270102-0046-q8r2 -->
 </head>
 <body>
 <div id="phone">
@@ -2018,7 +2018,7 @@ function renderDossier(){
       <h3>四、已蒐集證物</h3>
       ${evRow('photoInfoChecked','證物 A：IMG_1114_0911.JPG 裝置紀錄','拍攝於 11月14日 09:11，由目標本人裝置產生。目標當日並無返校，裝置一直喺目標身邊。')}
       ${evRow('memoRead','證物 B：07:20 加密備忘錄','目標喺 11月14日 07:20 寫低「今日唔好返，記住唔好入側門」，證明目標當朝曾經察覺異常。')}
-      ${evRow('crossAtt','證物 C：雙日側門紀錄','11月12日與 11月14日均錄得 07:42 側門紀錄。11月12日出席表另有 07:40 正門紀錄，證實目標本人當日由正門到校，07:42 側門紀錄係額外多出嚟；11月14日目標缺席，側門紀錄照樣出現。')}
+      ${evRow('crossAtt','證物 C：雙日側門紀錄','11月12日與 11月14日均錄得 07:42:00 側門紀錄。11月12日出席表另有 07:40:17 正門紀錄，證實目標本人當日由正門到校，07:42:00 側門紀錄係額外多出嚟；11月14日目標缺席，側門紀錄照樣出現。')}
       ${evRow('crossHw','證物 D：筆劃重疊原稿（12.1 vs 12.2）','兩份唔同題目功課嘅筆劃完全重疊，同於 09:14 上傳，顯示實體借用目標舊字跡完成日常紀錄。')}
       ${evRow('momAsked','證物 E：家庭成員口供','目標母親證實，11月14日朝早有人背住書包出門，叫極都唔應；目標出門之前曾經喺房內寫低字句。')}
       ${evRow('gaslightSpotted','證物 F：群組訊息殘留','群組對話被改寫後，原本嘅驚慌對話短暫殘留於目標裝置快取，未被完全抹除。')}
@@ -2209,7 +2209,7 @@ function syncRunUI(){
   if(crossAtt){
     pBtn.textContent='✓ 已配對異常紀錄';
     pBtn.className='pair-btn done';
-    pSt.textContent='11月12日（三）與 11月14日（五）同為 07:42 側門';
+    pSt.textContent='11月12日（三）與 11月14日（五）同為 07:42:00 側門';
   }else if(attPairMode){
     pBtn.textContent='取消配對模式';
     pBtn.className='pair-btn active';
@@ -2405,11 +2405,11 @@ function addGhostGroupMsg(text,trackGhost=true,customTime=null){
   const row=document.createElement('div');row.className='row fadein';
   const a=document.createElement('div');a.className='mini ghost-ava';a.innerHTML=SVG_GHOST_AVATAR;row.appendChild(a);
   const b=document.createElement('div');b.className='bubble ghost-bubble';
-  b.innerHTML=`<div class="msgtext">${escHtml(text)}</div><div class="meta">${customTime||tick()}</div>`;
+  b.innerHTML=`<div class="sender" style="color:#e07a7a;font-size:12px;font-weight:700;margin-bottom:3px">+852</div><div class="msgtext">${escHtml(text)}</div><div class="meta">${customTime||tick()}</div>`;
   row.appendChild(b);chat.appendChild(row);
   if(trackGhost)ghostGroupEls.push(row);
   SFX.dmAlert();lastSpeaker='';scrollToBottom(chat);
-  groupPreview='[無名稱帳號]：'+text;groupPreviewTime=customTime||nowStr();updateChatList();
+  groupPreview='+852：'+text;groupPreviewTime=customTime||nowStr();updateChatList();
   return row;
 }
 function addSysLine(text,warn=false,trackGhost=false){
@@ -2532,31 +2532,8 @@ function insertDynamicChoice(c){
 
 function setHint(text,clickableFn=null){
   const h=$('hint');clearTimer(hintTimer);
-  h.classList.remove('show','clickable-hint');h.onclick=null;
-  if(clickableFn&&text){
-    /* 不再顯示大型提示條，玩家自行按對話與主頁徽章探索 */
-    return;
-  }
-  if(text){
-    if(!hintsOn())return;
-    h.textContent=text;h.classList.add('show');return;
-  }
-  if(investigate>0&&hintsOn()){
-    const stage=investigate;
-    hintTimer=sched(()=>{
-      if(investigate===stage){
-        h.textContent={
-          1:'有啲紀錄，唔係你記得咁。俾佢哋睇下。',
-          2:'淨係自己知，冇用。',
-          3:'班入面，有啲人唔應該喺度。',
-          4:'最底嗰行，聽日嘅日期。'
-        }[stage]||'';
-        if(h.textContent)h.classList.add('show');
-      }
-    },55000);
-  }
+  h.textContent='';h.classList.remove('show','clickable-hint');h.onclick=null;
 }
-
 /* === 紅點徽章 === */
 let guidanceStage=0,guidanceStageAt=Date.now(),guidanceTimers=[];
 function guidanceStuck(){return investigate>0&&Date.now()-guidanceStageAt>=45000}
@@ -2572,13 +2549,9 @@ function updateGuidanceUI(){
   $('badge-hw').classList.remove('show');
   $('badge-notice').classList.remove('show');
   const _hd=hintsOn();
-  const _setDot=(id,on)=>{const d=$(id);if(d)d.classList.toggle('show',!!(_hd&&dotReady&&on))};
-  _setDot('hint-att',!crossAtt&&investigate>=1);
-  _setDot('hint-dock-memo',!memoRead&&investigate>=1);
-  _setDot('hint-hw',!crossHw&&investigate>=1);
-  _setDot('hint-notice',!noticeRead&&investigate>=1);
-  _setDot('hint-memo',!memoRead&&investigate>=1);
-  _setDot('hint-album',!photoInfoChecked&&investigate>=1);
+  const _dotTarget=(!_hd||!dotReady||investigate<1)?null:
+    (!attForwarded?'hint-att':(!hwForwarded?'hint-hw':(!noticeRead?'hint-notice':(!memoRead?'hint-memo':(!photoInfoChecked?'hint-album':null)))));
+  ['hint-att','hint-dock-memo','hint-hw','hint-notice','hint-memo','hint-album'].forEach(id=>{const d=$(id);if(d)d.classList.toggle('show',id===_dotTarget)});
   $('att-banner').classList.toggle('show',hintsOn()&&bannerReady&&investigate>=1&&investigate<=2&&!attForwarded&&!attPairMode);
   $('att-mon-banner').classList.toggle('show',hintsOn()&&bannerReady&&endingArmed&&attAnomalyShown&&!mondayInspected);
   $('hw-banner').classList.toggle('show',hintsOn()&&bannerReady&&investigate>=1&&investigate<=2&&!hwForwarded);
@@ -2837,9 +2810,10 @@ function openGenericApp(kind){
     $('ga-next').onclick=()=>toast('冇下一首',1500,true);
   }else if(kind==='phone'){
     const missed=horrorLevel>=2;
-    w.innerHTML=`<div class="ga-wrap"><div class="ga-card">${missed?'📵 未知號碼 +852<br><span style="color:#e07a7a">07:42 未接來電，冇留言。</span>':'最近冇未接來電。'}</div><div class="ga-dial-num" id="ga-dial-num"></div><div class="ga-grid" style="grid-template-columns:repeat(3,1fr);max-width:270px;margin:0 auto;width:100%">${['1','2','3','4','5','6','7','8','9','*','0','#'].map(k=>`<button type="button" class="ga-key" data-dial="${k}">${k}</button>`).join('')}</div><button type="button" class="ga-shutter" id="ga-call" style="background:#2d9e58;color:#fff;font-size:28px" aria-label="撥號">📞</button></div>`;
+    w.innerHTML=`<div class="ga-wrap"><div class="ga-card">${missed?'📵 未知號碼 +852<br><span style="color:#e07a7a">07:42 未接來電，冇留言。</span>':'最近冇未接來電。'}</div><div class="ga-dial-num" id="ga-dial-num"></div><div class="ga-grid" style="grid-template-columns:repeat(3,1fr);max-width:270px;margin:0 auto;width:100%">${['1','2','3','4','5','6','7','8','9','*','0','#'].map(k=>`<button type="button" class="ga-key" data-dial="${k}">${k}</button>`).join('')}</div><div style="display:flex;justify-content:center;align-items:center;gap:28px"><span style="width:56px"></span><button type="button" class="ga-shutter" id="ga-call" style="background:#2d9e58;color:#fff;font-size:28px" aria-label="撥號">📞</button><button type="button" id="ga-dial-del" aria-label="刪除一位" style="width:56px;height:56px;border:0;border-radius:50%;background:transparent;color:#dbe7f2;font-size:26px;cursor:pointer">⌫</button></div></div>`;
     let num='';
     w.querySelectorAll('[data-dial]').forEach(b=>b.onclick=()=>{num=(num+b.dataset.dial).slice(0,12);$('ga-dial-num').textContent=num});
+    $('ga-dial-del').onclick=()=>{num=num.slice(0,-1);$('ga-dial-num').textContent=num};
     $('ga-call').onclick=()=>toast(num?('撥唔通：'+num):'請先輸入號碼',1800,true);
   }
   w.querySelectorAll('[data-ga-toggle]').forEach(t=>t.onclick=()=>t.classList.toggle('on'));
@@ -2987,15 +2961,15 @@ window.addEventListener('popstate',()=>{
 
 /* === 出席紀錄表格與雙行點選配對 === */
 const attRows=[
-  ['11月14日（五）','07:42','側門','正常到校'],
-  ['11月13日（四）','07:48','正門','正常到校'],
-  ['11月12日（三）','07:42','側門','正常到校'],
-  ['11月12日（三）','07:40','正門','正常到校'],
-  ['11月11日（二）','07:51','正門','正常到校'],
-  ['11月10日（一）','07:46','正門','正常到校'],
-  ['11月7日（五）','07:49','正門','正常到校'],
-  ['11月6日（四）','07:53','正門','正常到校'],
-  ['11月5日（三）','07:47','正門','正常到校']
+  ['11月14日（五）','07:42:00','側門','正常到校'],
+  ['11月13日（四）','07:48:23','正門','正常到校'],
+  ['11月12日（三）','07:42:00','側門','正常到校'],
+  ['11月12日（三）','07:40:17','正門','正常到校'],
+  ['11月11日（二）','07:51:08','正門','正常到校'],
+  ['11月10日（一）','07:46:41','正門','正常到校'],
+  ['11月7日（五）','07:49:36','正門','正常到校'],
+  ['11月6日（四）','07:53:12','正門','正常到校'],
+  ['11月5日（三）','07:47:54','正門','正常到校']
 ];
 function refreshAttRowClasses(){
   $('attBody').querySelectorAll('tr').forEach((tr,i)=>{
@@ -3068,14 +3042,14 @@ function renderAtt(){
   });
   if(attAnomalyShown){
     const tr=document.createElement('tr');tr.className='monday-row clickable';
-    ['11月17日（一）','07:42','側門','正常到校'].forEach((c,j)=>{const td=document.createElement('td');td.textContent=c;if(j===3)td.className='st-ok';tr.appendChild(td)});
+    ['11月17日（一）','07:42:00','側門','正常到校'].forEach((c,j)=>{const td=document.createElement('td');td.textContent=c;if(j===3)td.className='st-ok';tr.appendChild(td)});
     tr.onclick=()=>{
       if(finaleStarted){
         if(!mondayInspected){mondayInspected=true;toast('已核對星期一預寫紀錄',2000,true);updateGuidanceUI()}
         closeLayer('sheet');returnToGroup();showFinaleChoices();
         return;
       }
-      showForward({src:'出席紀錄',title:'11月17日（一）　07:42　側門　正常到校',kind:'mon'});
+      showForward({src:'出席紀錄',title:'11月17日（一）　07:42:00　側門　正常到校',kind:'mon'});
     };
     tb.appendChild(tr);
   }
@@ -3100,15 +3074,15 @@ $('fm-forward').onclick=async()=>{
     returnToGroup();
     if(it.idx===0&&attForwarded){toast('已經轉發過呢行',1800,true);return}
     if(it.idx===0){
-      addMsg(myName,'出席紀錄寫我星期五 07:42 喺側門拍卡，仲同星期三嗰行一模一樣',true,null,false,it);
+      addMsg(myName,'出席紀錄寫我星期五 07:42:00 喺側門拍卡，仲同星期三嗰行一模一樣',true,null,false,it);
       attForwarded=true;attCompareUnlocked=true;setHint('');syncRunUI();updateGuidanceUI();
       await runScene(sid=>script5(sid));
     }else if(it.idx===2){
-      addMsg(myName,'星期三呢行寫我 07:42 喺側門拍卡。',true,null,false,it);
-      await runScene(async()=>{await say('阿朗','星期三你有返學㗎嘛……不過係喎，做咩嗰日都係 07:42 側門？你睇埋你話冇返學嗰日星期五（11月14日）先！',0,460)});
+      addMsg(myName,'星期三呢行寫我 07:42:00 喺側門拍卡。',true,null,false,it);
+      await runScene(async()=>{await say('阿朗','星期三你有返學㗎嘛……呢行有咩唔妥？',0,460)});
     }else{
       addMsg(myName,`呢日係 ${it.title}`,true,null,false,it);
-      await runScene(async()=>{await say('阿朗','呢日係正常時間正門拍卡，冇異樣喎，睇清楚你話冇返學嗰日（11月14日）先啦。',0,460)});
+      await runScene(async()=>{await say('阿朗','呢日睇落冇咩特別喎，你想講邊度唔妥？',0,460)});
     }
     return;
   }
@@ -3121,16 +3095,16 @@ $('fm-forward').onclick=async()=>{
       await runScene(async sid=>{await maybeAdvanceInvestigation(sid)});
     }else if(it.id==='123'){
       addMsg(myName,'12.3 仲未交。',true,null,false,it);
-      await runScene(async()=>{await say('阿朗','呢份聽日先交，未提交好正常，要核對嘅係星期五已經交咗嗰份 12.2。',0,460)});
+      await runScene(async()=>{await say('阿朗','呢份未交喎，你 send 呢份做咩？',0,460)});
     }else if(it.id==='121'){
       addMsg(myName,'上星期份 12.1 都係 09:14 第二堂交。',true,null,false,it);
-      await runScene(async()=>{await say('阿朗','呢份係上星期交嘅 12.1，再對比下今個星期五交嗰份 12.2。',0,460)});
+      await runScene(async()=>{await say('阿朗','上星期嗰份嚟㗎喎，點解突然 send 出嚟？',0,460)});
     }else if(it.id==='120'){
       addMsg(myName,'12.0 係 20:43 交。',true,null,false,it);
-      await runScene(async()=>{await say('阿朗','呢份正常時間交㗎，12.1 同 12.2 先要對。',0,460)});
+      await runScene(async()=>{await say('阿朗','呢份都幾耐之前㗎喎，有咩問題？',0,460)});
     }else{
       addMsg(myName,'11.4 係 21:07 交。',true,null,false,it);
-      await runScene(async()=>{await say('阿朗','呢份上個月㗎喎，睇返今個禮拜份 12.2 啦。',0,460)});
+      await runScene(async()=>{await say('阿朗','上個月嗰份嚟㗎喎，你係咪 send 錯？',0,460)});
     }
     return;
   }
@@ -3233,10 +3207,10 @@ function updateOverlayView(){
   $('ov-alpha-val').textContent=alpha+'%';
   $('ov-top').style.transform=`translateX(${off}%)`;
   $('ov-top').style.opacity=String(alpha/100);
-  const aligned=Math.abs(off)<=2&&alpha>=35;
+  const aligned=Math.abs(off)<=1&&alpha>=45;
   const st=$('ov-status');
   st.classList.toggle('aligned',aligned);
-  st.textContent=aligned?'筆劃輪廓重疊：兩條唔同算式嘅「∴ x」幾乎完全一樣！':'尚未對齊——繼續左右微調紅墨層';
+  st.textContent=aligned?'筆劃輪廓重疊：兩條唔同算式嘅「∴ x」幾乎完全一樣！':(Math.abs(off)<=3?'就嚟對齊，再黐埋少少。':'尚未對齊——繼續左右微調紅墨層');
   $('ov-confirm-btn').disabled=!aligned;
 }
 $('ov-offset-range').oninput=updateOverlayView;
@@ -3400,14 +3374,24 @@ async function script1(sid){
   await say('阿朗','數學 12.3、中文作文，仲有英文 ws',0,420);
   await say('阿朗','12.2 星期五 Miss陳堂上已經叫交晒啦，你唔係做完交埋啦咩？',0,360);
   await say('穎兒','咪就係，仲問',0,320);
+  if(isStale(sid))return;
+  setChoices([
+    {label:'等陣，我星期五真係冇返學喎',send:'等陣，我星期五真係冇返學喎，你哋講緊邊個？',run:async s=>{await script1b(s)}},
+    {label:'我邊有交過 12.2？',send:'我邊有交過 12.2？我連題目都未睇過。',run:async s=>{await script1b(s)}}
+  ]);
+}
+async function script1b(sid){
   await say('阿朗','咩呀，你星期五有返㗎',0,420);
   await say('阿朗','小息我仲同你去小賣部',0,360);
-  if(isStale(sid))return;
-  await script2(sid);
-}
-async function script2(sid){
   await say('穎兒','你真係唔記得？定係想問我哋借 12.3 抄？',0,420);
   await say('浩然','你星期五真係有返喎……我坐你後面，成堂都覺得怪怪哋。',100,480);
+  if(isStale(sid))return;
+  setChoices([
+    {label:'我嗰日成日都喺屋企瞓',send:'我嗰日成日都喺屋企瞓，根本冇出過門口。',run:async s=>{await script2(s)}},
+    {label:'你哋慢慢講，星期五發生咩事？',send:'你哋慢慢講，星期五究竟發生咩事？',run:async s=>{await script2(s)}}
+  ]);
+}
+async function script2(sid){
   await say('子晴','口講無憑，我搵返星期五 Miss陳放上網張示範相畀你睇。',120,520);
   if(isStale(sid))return;
   await pWait(500,sid,true);if(isStale(sid))return;
@@ -3415,6 +3399,12 @@ async function script2(sid){
   await say('子晴','呢份 12.2 就係你交嘅，Miss陳仲寫咗評語畀你。',80,500);
   await say('家豪','咁工整都唔記得自己交過？',0,420);
   if(isStale(sid))return;
+  setChoices([
+    {label:'呢份唔係我交嘅',send:'呢份唔係我交嘅，我嗰日都冇返學。',run:async s=>{await script2b(s)}},
+    {label:'點解啲字咁似我寫？',send:'點解啲字咁似我寫？我自己都分唔出。',run:async s=>{await script2b(s)}}
+  ]);
+}
+async function script2b(sid){
   await pWait(480,sid,true);if(isStale(sid))return;
   addQuote('阿朗','字體同你平時一模一樣喎',SVG_HW_PHOTO_FALLBACK,SVG_HW_PHOTO_FALLBACK,'子晴：[相片] 數學練習 12.2');
   await say('俊熙','喂你真係唔記得？定係整蠱我哋？',0,480);
@@ -3425,7 +3415,6 @@ async function script2(sid){
   showPush('出席紀錄','校務通','11月14日（五）拍卡紀錄已同步','sheet',false);
   armMomAsk(false);
 }
-
 async function maybeAdvanceInvestigation(sid){
   if(attForwarded&&hwForwarded&&!script9Started){
     investigate=0;updateGuidanceUI();
@@ -3439,8 +3428,8 @@ async function script5(sid){
   if(script5Done){await maybeAdvanceInvestigation(sid);return}
   script5Done=true;
   setHorror(1);
-  await say('阿朗','星期五 07:42 側門？咁咪即係你有返囉',0,460);
-  await say('家豪','等等，點解同星期三一樣都係 07:42 側門……',100,520);
+  await say('阿朗','星期五 07:42:00 側門？咁咪即係你有返囉',0,460);
+  await say('家豪','等等，點解同星期三一樣都係 07:42:00 側門……',100,520);
   await say('穎兒','可能側門部讀卡機壞咗啫，通告咪話維修緊囉',0,460);
   await say('子晴','校網唔係有你交功課嘅紀錄咩……',120,540);
   if(isStale(sid))return;
@@ -3453,28 +3442,27 @@ async function script9(sid){
   script9Started=true;
   await say('俊熙','？同樣 09:14 第二堂交',0,460);
   await say('阿朗','第二堂唔係上堂咩，點用電話交？',0,460);
-  await say('家豪','唔對路……兩份唔同題目，評語又一隻字都冇改。我唔想再望落去。',120,520);
+  await say('家豪','等陣，兩份唔同題目，點解評語一隻字都冇改……',120,520);
   await say('子晴','唔止咁……',120,480);
-  const b1=await say('子晴','……我唔知點講。',120,440);
-  const b2=await say('子晴','望住你個位，我就唔舒服。',180,500);
-  const b3=await say('俊熙','唔好講喇，我唔想諗。',160,480);
-  const b4=await say('浩然','我坐你後面嗰陣，成日覺得凍。',140,460);
-  const b5=await say('穎兒','唔好講喇，我個背脊好凍',140,460);
+  const b1=await say('子晴','等陣先，我諗下點講……',120,440);
+  const b2=await say('子晴','星期五嗰陣，我好似冇同你講過嘢。',180,500);
+  const b3=await say('俊熙','你哋講到我都亂晒。',160,480);
+  const b4=await say('浩然','我坐你後面，嗰日好似冇聽過你出聲。',140,460);
+  const b5=await say('穎兒','唔好講住，我有啲驚。',140,460);
   const b6=await say('阿朗','等陣，我打去問下 Miss陳好唔好？',120,480);
   const b7=await say('家豪','唔好打畀 Miss陳住！問清楚佢做咩嚇我哋先啦。',120,480);
   if(isStale(sid))return;
   tamperedRefs=[
-    {el:b1,orig:'……我唔知點講。',after:'點名簿同功課名單清清楚楚都有你喎'},
-    {el:b2,orig:'望住你個位，我就唔舒服。',after:'星期五第一堂你仲舉手交咗回條畀我'},
-    {el:b3,orig:'唔好講喇，我唔想諗。',after:'咪嚇自己啦，你星期五一直坐喺位度寫 12.2'},
-    {el:b4,orig:'我坐你後面嗰陣，成日覺得凍。',after:'我坐你後面都見你成堂好專心啦'},
-    {el:b5,orig:'唔好講喇，我個背脊好凍',after:'哈哈冷氣係有啲凍啫'},
+    {el:b1,orig:'等陣先，我諗下點講……',after:'點名簿同功課名單清清楚楚都有你喎'},
+    {el:b2,orig:'星期五嗰陣，我好似冇同你講過嘢。',after:'星期五第一堂你仲舉手交咗回條畀我'},
+    {el:b3,orig:'你哋講到我都亂晒。',after:'咪嚇自己啦，你星期五一直坐喺位度寫 12.2'},
+    {el:b4,orig:'我坐你後面，嗰日好似冇聽過你出聲。',after:'我坐你後面都見你成堂好專心啦'},
+    {el:b5,orig:'唔好講住，我有啲驚。',after:'哈哈冷氣係有啲凍啫'},
     {el:b6,orig:'等陣，我打去問下 Miss陳好唔好？',after:'使咩搵 Miss陳呀，小事啫'},
     {el:b7,orig:'唔好打畀 Miss陳住！問清楚佢做咩嚇我哋先啦。',after:'好啦大家唔好再講笑，專心趕功課先'}
   ];
   step=14;
   setDraft('我星期五冇返學');
-  setHint('講清楚，星期五你冇返。');
 }
 
 /* 向上滑動明顯察覺全部 7 句被改寫 */
@@ -3525,7 +3513,7 @@ async function scriptAfterTamper(sid){
       giveUpCount++;
       if(giveUpCount>=2){tamperReviewActive=false;await triggerEnding1(s);return}
       await say('子晴','唔好呀，校務處淨係睇紀錄，紀錄寫你有返，佢哋唔會信你㗎。',140,620);
-      await say('阿朗','查清楚先啦，你而家放棄，聽日個位真係俾人坐咗都唔知。',0,560);
+      await say('阿朗','查清楚先啦，而家乜都未搞清楚，聽日去校務處都唔知點講。',0,560);
       if(isStale(s))return;
       uiLocked=false;scriptAfterTamperChoicesAgain();
     }}
@@ -3548,14 +3536,17 @@ async function scriptGhostJoin(sid=gameSession){
   await typing('',Math.round(900*PACE_MAP[paceMode]),sid);if(isStale(sid))return;
   addSysLine('「+852」已收回 1 則訊息',false,true);
   await pWait(500,sid,true);if(isStale(sid))return;
-  addGhostGroupMsg('我喺側門',true);
+  addGhostGroupMsg('你個位，我坐得好舒服。',true);
   const wPanic=await say('穎兒','？？邊個嚟，點解會有陌生帳號',0,460);
   wingerPanicRef={el:wPanic,orig:'？？邊個嚟，點解會有陌生帳號',newText:'嚇死我啦，你講嘢咁怪做咩呀'};
+  await say('子晴','我都唔知佢係邊個，等陣，我試下踢咗佢先。',100,520);
+  await pWait(900,sid,true);if(isStale(sid))return;
+  await say('子晴','唔得，我管理列表根本見唔到佢，踢唔走。',100,520);
   adminGranted=true;renderMembers();
-  await say('子晴','我俾咗管理員權限在線嗰幾個人，你哋試下踢佢走。',100,520);
-  const zAdminCheck=await say('子晴','等陣，我管理列表見唔到佢……點解我踢唔到佢？',100,520);
+  await say('子晴','我俾咗管理員權限在場大家，你哋都試下踢佢走。',100,520);
+  const zAdminCheck=await say('子晴','點解個個都踢唔到佢……',100,520);
   ghostRewriteRefs=[
-    {el:zAdminCheck,orig:'等陣，我管理列表見唔到佢……點解我踢唔到佢？',newText:'冇事啦，群組成員表一直都好正常喎'}
+    {el:zAdminCheck,orig:'點解個個都踢唔到佢……',newText:'冇事啦，群組成員表一直都好正常喎'}
   ];
   if(isStale(sid))return;
   investigate=3;updateGuidanceUI();
@@ -3791,7 +3782,7 @@ function startDM(sid=gameSession){
 function dmRound1(){
   const hwLabel=crossHw?'12.1 同 12.2 筆跡疊圖幾乎完全重疊，係你複製我啲字？':'12.1 同 12.2 都係 09:14 上傳，係你幫我交嘅？';
   dmSetChoices([
-    {label:'出席紀錄星期三同星期五都係 07:42 側門，係你改過？',score:2,run:async sid=>{
+    {label:'出席紀錄星期三同星期五都係 07:42:00 側門，係你改過？',score:2,run:async sid=>{
       await dmSay('星期三嗰朝，側門部機好靜。',120,420,sid);
       await dmSay('你張檯，星期五冇人坐。',160,380,sid);
       await dmSay('佢哋睇手機，唔睇人。',160,380,sid);
@@ -3812,9 +3803,7 @@ function dmRound1(){
   ]);
 }
 async function dmRound2(sid){
-  const taunt=momAsked
-    ?'你冇返學嗰日，連你阿媽都信你七點幾背住書包出咗門。我低住頭行過，佢都冇懷疑。'
-    :'你冇返學嗰日，總要有人幫你坐返張檯。你敢唔敢問你阿媽，嗰朝出門嗰個係邊個？';
+  const taunt='你冇返學嗰日，總要有人幫你坐返張檯。佢哋照樣同我講嘢，冇人問我係邊個。';
   await dmSay(taunt,180,450,sid);
   if(isStale(sid))return;
   const opts=[];
@@ -3840,14 +3829,14 @@ async function dmRound2(sid){
     }});
   }
   if(opts.length<3){
-    opts.push({label:'班入面根本冇一個人記得我星期五個樣！',score:1,run:async s=>{
+    opts.push({label:'佢哋點解會認唔出你？',score:1,run:async s=>{
       await dmSay('佢哋記得張檯有人就夠。',120,420,s);
       await dmSay('有人陪佢哋傾偈，佢哋就唔會問。',160,380,s);
       await dmRound3(s);
     }});
   }
   if(opts.length<3){
-    opts.push({label:`你根本係想痴住 ${myClass}，趁我唔返學搶走我個位。`,score:1,run:async s=>{
+    opts.push({label:'你想點樣，先肯離開我哋班？',score:1,run:async s=>{
       await dmSay('你唔喺度嗰陣，個位好凍。',160,380,s);
       await dmRound3(s);
     }});
@@ -3913,7 +3902,7 @@ function maybeDmGroupReaction(){
     }
     if(isStale(sid))return;
     const opts=[
-      {label:'講出 +852 啱啱私訊我嘅嘢',send:'佢啱啱私訊咗我！話每次我唔返學就坐我個位，頭先仲講過「我喺側門」㗎！',run:async s=>{
+      {label:'講出 +852 啱啱私訊我嘅嘢',send:'佢啱啱私訊咗我！頭先仲喺班群話我個位佢坐得好舒服㗎！',run:async s=>{
         await say('阿朗','吓？？你碌上去睇下啦，邊有人講過呢句',0,460);
         await say('浩然','？邊有其他人呀，群組一直都係我哋呢班人喎',0,440);
         await say('家豪','你唔好嚇我哋啦……',0,420);
@@ -3962,7 +3951,7 @@ async function scriptMonday(sid){
   endingArmed=true;investigate=4;
   showMondayAnomaly();
   setHint('點呢度開「出席紀錄」，拉到最底點按「11月17日（一）」嗰行轉發',()=>{setHint('');openLayer('sheet')});
-  showPush('出席紀錄','系統異常通知','偵測到未到日期之出席紀錄（11月17日 07:42 側門）','sheet',true);
+  showPush('出席紀錄','系統異常通知','偵測到未到日期之出席紀錄（11月17日 07:42:00 側門）','sheet',true);
 }
 
 /* === 第五幕：最終對質 === */
@@ -3974,7 +3963,7 @@ async function finale(sid){
   finaleStarted=true;finaleChoicesShown=true;investigate=0;updateGuidanceUI();setHint('');
   planWrongCount=0;lastWrongPlanKey='';attitudeHostile=0;attitudeRetreat=0;setCorruption(0); /* 電量唔重置，保留一路傾落嚟跌剩嘅數 */
   finaleWasResistant=resistScore>=2;
-  await say('阿朗','真係寫咗側門 07:42？明明聽日先星期一……',0,480);
+  await say('阿朗','真係寫咗側門 07:42:00？明明聽日先星期一……',0,480);
   await say('浩然','點解全班得你一個有紀錄……',0,440);
   await say('家豪','你究竟係咪有嘢冇同我哋講',0,440);
   await say('子晴','……你聽日，仲返唔返學？',240,680);
@@ -3983,7 +3972,7 @@ async function finale(sid){
 }
 function showFinaleChoices(){
   const hostileLabel=attitudeHostile>=2?'你哋係咪夾埋玩我？（再講就冇得返轉頭）':(attitudeHostile===1?'你哋係咪夾埋玩我？（佢哋已經開始唔耐煩）':'你哋係咪夾埋玩我？');
-  const retreatLabel=attitudeRetreat>=2?'聽日唔返。我點都唔會去學校。（再退就冇得返轉頭）':(attitudeRetreat===1?'聽日唔返。我點都唔會去學校。（個位會空出嚟）':'聽日唔返。我點都唔會去學校。');
+  const retreatLabel=attitudeRetreat>=1?'聽日唔返。我點都唔會去學校。（再講就冇得返轉頭）':'聽日唔返。我點都唔會去學校。';
   setChoices([
     {
       label:giveUpCount>=1?'我決定咗，太麻煩喇，聽日直接返學校同校務處講':'太麻煩喇，聽日直接返學校同校務處講',
@@ -3993,14 +3982,14 @@ function showFinaleChoices(){
         giveUpCount++;
         if(giveUpCount>=2){await triggerEnding1(s);return}
         await say('子晴','唔好呀，校務處淨係睇紀錄，紀錄寫你有返，佢哋唔會信你㗎。',140,620);
-        await say('阿朗','查清楚先啦，你而家放棄，聽日個位真係俾人坐咗都唔知。',0,560);
+        await say('阿朗','查清楚先啦，而家乜都未搞清楚，聽日去校務處都唔知點講。',0,560);
         if(isStale(s))return;
         uiLocked=false;showFinaleChoices();
       }
     },
     {
       label:hostileLabel,
-      send:'你哋係咪夾埋玩我？！成班串通一氣喺度玩電話好過癮呀？',
+      send:attitudeHostile>=1?'你哋仲扮唔知？！由頭到尾都係你哋夾埋嚟嚇我！':'你哋係咪夾埋玩我？！成班串通一氣喺度玩電話好過癮呀？',
       lock:true,
       run:async s=>{
         attitudeHostile++;
@@ -4027,8 +4016,8 @@ function showFinaleChoices(){
           await say('浩然','你再退，聽朝個位真係會有人坐。',140,560);
           await say('子晴','最後一次問你：返，定唔返？唔返就冇得返轉頭。',180,620);
         }else{
-          await say('子晴','你唔返，個位就空咗……我唔想再望住你個位唔舒服。',180,620);
-          await say('阿朗','返嚟啦，我哋陪你。再退落去，佢就坐定。',0,480);
+          await say('子晴','你唔返學，件事咪永遠搞唔清楚囉。',180,620);
+          await say('阿朗','返嚟啦，我哋陪你一齊搞清楚。',0,480);
         }
         if(isStale(s))return;
         uiLocked=false;showFinaleChoices();
@@ -4087,8 +4076,8 @@ async function triggerEnding2(sid){
 
 async function triggerEnding3(sid){
   setDraft('');uiLocked=true;
-  await say('阿朗','你又退縮……頭先都係咁。',0,520);
-  await say('子晴','……你唔返，佢會自己返。',180,680);
+  await say('阿朗','你真係決定唔返？',0,520);
+  await say('子晴','……好啦，你自己諗清楚。',180,680);
   if(isStale(sid))return;
   addSysLine('11月17日 星期一 · 07:42',true);
   SFX.cardBeep();
@@ -4117,6 +4106,7 @@ async function triggerEnding4(sid){
 
 async function triggerHalfEnding(sid){
   setDraft('');uiLocked=true;
+  addMsg(myName,'聽朝我會照返學校。你哋可唔可以陪我，親眼睇清楚發生咩事？',true);
   await say('子晴','……好，聽朝我哋陪你。',160,600);
   await say('阿朗','你坐返自己個位，我哋望住門口。',0,540);
   if(isStale(sid))return;
@@ -4158,6 +4148,7 @@ async function triggerTrueEnding(sid,citedNotice=false,forceUnlocked=false){
     await triggerHalfEnding(sid);
     return;
   }
+  addMsg(myName,'聽朝我會照返學校。你哋可唔可以陪我，親眼睇清楚發生咩事？',true);
   await say('子晴','……好，聽朝我哋陪你。',160,600);
   await say('阿朗','你坐返自己個位，我哋望住門口。',0,540);
   if(isStale(sid))return;
@@ -4393,7 +4384,8 @@ function showEnding(num,title,text,receiptURI=null){
     :`已記錄結局 ${getGalleryCount(arr)} / 5`+(gotTrue?'（另含真結局）':'');
   $('open-dossier-btn').style.display=(isTrue||gotTrue)?'block':'none';
   $('true-entry-btn').style.display=(!isTrue&&!gotTrue&&trueGateReady())?'block':'none';
-  $('ending').classList.add('open');
+  const endingEl=$('ending');endingEl.classList.add('open');endingEl.scrollTop=0;
+  requestAnimationFrame(()=>{endingEl.scrollTop=0});
   SFX.setDrone(0);
   updateGateProgress();
 }
@@ -4406,18 +4398,18 @@ function seedFinaleHistory(){
   addMsg('子晴','口講無憑，我搵返星期五 Miss陳放上網張示範相畀你睇。',false,'16:05',true);
   addPhoto('子晴',true,'16:08');
   addMsg('子晴','……你部機入面，唔係有出席紀錄咩。',false,'16:09',true);
-  addMsg(myName,'出席紀錄寫我星期五 07:42 喺側門拍卡，仲同星期三嗰行一模一樣',true,'16:11',true);
-  addMsg('家豪','等等，點解同星期三一樣都係 07:42 側門……',false,'16:12',true);
+  addMsg(myName,'出席紀錄寫我星期五 07:42:00 喺側門拍卡，仲同星期三嗰行一模一樣',true,'16:11',true);
+  addMsg('家豪','等等，點解同星期三一樣都係 07:42:00 側門……',false,'16:12',true);
   addMsg(myName,'唔對路！12.2 同上星期份 12.1 都係 09:14 第二堂上緊堂嗰陣上傳，連評語都一隻字冇改',true,'16:14',true);
   const b1=addMsg('子晴','點名簿同功課名單清清楚楚都有你喎',false,'16:15',true);
-  b1.dataset.tampered='1';b1.dataset.origText='……我唔知點講。';b1.classList.add('tampered-bubble');
+  b1.dataset.tampered='1';b1.dataset.origText='等陣先，我諗下點講……';b1.classList.add('tampered-bubble');
   const m1=b1.querySelector('.meta');if(m1){const st=document.createElement('span');st.className='sync-tag';st.textContent='已更新';m1.prepend(st)}
   const b2=addMsg('穎兒','哈哈冷氣係有啲凍啫',false,'16:15',true);
-  b2.dataset.tampered='1';b2.dataset.origText='唔好講喇，我個背脊好凍';b2.classList.add('tampered-bubble');
+  b2.dataset.tampered='1';b2.dataset.origText='唔好講住，我有啲驚。';b2.classList.add('tampered-bubble');
   const m2=b2.querySelector('.meta');if(m2){const st=document.createElement('span');st.className='sync-tag';st.textContent='已更新';m2.prepend(st)}
   addMsg(myName,'我星期五有返學',true,'16:16',true);
   addSysLine('「+852」已透過群組連結加入',false,false);
-  addGhostGroupMsg('我喺側門',false,'16:17');
+  addGhostGroupMsg('你個位，我坐得好舒服。',false,'16:17');
   addMsg('子晴','我管理列表見唔到佢……點解我踢唔到佢？',false,'16:18',true);
   addSysLine('— 紀錄已被修改 —',false,false);
   addMsg('阿朗','你頭先靜咗一陣，冇事呀嘛？',false,'16:25',true);
