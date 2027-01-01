@@ -756,9 +756,9 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
 #namegate{padding-top:calc(var(--sb) + 28px)}
 
 /* === Round 2112: toast/plan/battery/gate === */
-#toast{top:calc(var(--sb) + 62px);left:auto;right:12px;transform:translateY(-10px);max-width:min(68%,268px);text-align:left;pointer-events:auto;cursor:pointer;z-index:58}
-#toast.show{transform:translateY(0)}
-#toast::after{content:' ×';opacity:.65;font-weight:700}
+#toast{top:calc(var(--sb) + 10px);left:50%;right:auto;transform:translateX(-50%) translateY(-10px);max-width:min(84%,320px);text-align:center;pointer-events:none;z-index:58}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
 #pushbanner{top:calc(var(--sb) + 6px);z-index:59}
 #planmodal{align-items:center;padding:calc(var(--sb) + 10px) 14px calc(62px + env(safe-area-inset-bottom))}
 #planmodal .modalbox{display:flex;flex-direction:column;max-height:100%;overflow:hidden;padding:18px 16px 14px}
@@ -1129,11 +1129,11 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
   <div id="home">
     <div class="clockbig" id="homeclock">16:02</div>
     <div class="datebig">11月16日 星期日</div>
-    <div id="home-widget" style="position:absolute;top:calc(var(--sb) + 24px);right:22px;background:none;border:none;backdrop-filter:none;padding:0;margin:0;flex-direction:column;align-items:flex-end;text-align:right">
+    <div id="home-widget" style="position:absolute;top:calc(var(--sb) + 24px);right:22px;background:none;border:none;backdrop-filter:none;padding:0;margin:0;flex-direction:row;align-items:center;text-align:right;gap:8px">
       <div class="hw-left">
         <div class="hw-loc" id="hw-loc">香港 · 天氣</div>
         <div class="hw-desc" id="hw-desc">多雲，微涼</div>
-        <div class="hw-sub" id="hw-sub">聽日上學：07:50 前拍卡</div>
+        <div class="hw-sub" id="hw-sub" style="display:none">聽日上學：07:50 前拍卡</div>
       </div>
       <div class="hw-temp" id="hw-temp">19°</div>
     </div>
@@ -1144,7 +1144,7 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
       </div>
       <span class="hcb-val" id="home-clue-val">查看</span>
     </div>
-    <div class="appgrid">
+    <div class="appgrid" style="margin-top:auto">
       <div class="appicon" id="app-chat"><i style="background:#2aabee"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></i><span class="badge" id="badge-chat"></span>訊息</div>
       <div class="appicon" id="app-att"><i style="background:#25a35a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span class="badge" id="badge-att"></span><span class="hint-dot" id="hint-att"></span>出席紀錄</div>
       <div class="appicon" id="app-hw"><i style="background:#e08a2e"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg></i><span class="badge" id="badge-hw"></span><span class="hint-dot" id="hint-hw"></span>功課提交</div>
