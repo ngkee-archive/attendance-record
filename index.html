@@ -575,8 +575,13 @@ tr.merged-done-row .st-ok{color:#1d8a4c;font-weight:700}
 
   <div id="namegate">
     <div class="gate-inner">
+      <div class="proto-badge">互動懸疑推理 · v0.0.1-alpha</div>
+      <div class="lockcard">
+        <div class="lc-app" id="gate-lc-app">訊息 · 1A 班群（冇老師）</div>
+        <div class="lc-body">4 則新訊息</div>
+      </div>
       <h1>出席紀錄</h1>
-      <p style="text-align:center;font-size:12px;opacity:.9;margin-top:16px">[ENDINGS: 0/4] ｜ DECRYPT: 0/4<br>v0.0.1-alpha ｜ <a href="#" onclick="const el=document.getElementById('attLog');el.style.display=el.style.display==='block'?'none':'block';return false" style="color:inherit;text-decoration:underline">更新日誌</a></p>
+      <p style="font-size:12px;opacity:.76">v0.0.1-alpha ｜ <a href="#" onclick="const el=document.getElementById('attLog');el.style.display=el.style.display==='block'?'none':'block';return false" style="color:inherit;text-decoration:underline">更新日誌</a></p>
       <div id="attLog" style="display:none;text-align:left;font-size:12.5px;line-height:1.6;border:1px solid rgba(143,163,181,.36);background:rgba(14,22,33,.65);border-radius:10px;padding:12px;margin:0 0 12px">
         <b>更新日誌</b><br><br>
         <b>v0.0.1-alpha（01/01/2027）</b>
@@ -1687,7 +1692,7 @@ function renderDossier(){
       ${evRow('crossHw','證物 D：筆劃重疊原稿（12.1 vs 12.2）','兩份唔同題目功課入面嘅「∴ x」完全重疊且同於第二堂 09:14 上傳，證實系統係用你舊字跡模板複製生成。','於「功課提交」以滑桿拖曳疊合原稿')}
       ${evRow('momAsked','證物 E：家庭成員口供','阿媽證實星期五朝早七點半前「你」低頭唔應人就行出門口。佢睇見嘅人，唔會主動講嘢，只係維持正常日常路線。','於訊息列表向「阿媽」確認星期五朝早情況')}
       ${evRow('gaslightSpotted','證物 F：群組覆寫快取','第三幕覆寫後原本嘅 7 句驚慌對話並未完全抹除，短暫殘留於本機氣泡快取。','第三幕向上滑動檢視並點按被改寫嘅氣泡')}
-      ${evRow('wingerSpotted','證物 G：穎兒驚慌改寫殘留','第四幕 +852 隱沒後，系統將穎兒原本發現「第 22 個人」嘅驚慌對白重寫為日常理由，掩蓋佢真正驚慌嘅原因。','第四幕後返回班群，點按穎兒標有「已更新」嘅氣泡')}
+      ${evRow('wingerSpotted','證物 G：穎兒退群改寫殘留','第四幕 +852 隱沒後，系統將穎兒原本發現「第 22 個人」嘅驚慌對白重寫為日常理由，掩蓋佢真正退群嘅原因。','第四幕後返回班群，點按穎兒標有「已更新」嘅氣泡')}
       ${evRow('noticeRead','證物 H：《校園通告一》規則存檔','已核實校方系統規章：單一部機重複感應只會去重合併；惟不同出入口同一秒拍卡將強制鎖定並上報校務處。','於「校園通告」底層簽署確認《通告一》規則')}
     </div>
     <p class="note" style="color:#7d93a8">—— 內部調查書終 ——</p>
@@ -3125,7 +3130,11 @@ async function scriptAfterGhostAttempt(sid,playerBubble=null){
     {el:zAdmin2,orig:`……${adminNote}，第一次見連管理頁都見唔到人。`,newText:'……你最近係咪溫書太攰？早啲休息啦。'},
     {el:aHack,orig:'喂你部機係咪俾人 hack 咗',newText:'咪自己嚇自己啦'}
   );
+  await say('穎兒','唔好搞啦，我退群先',0,460);
   if(isStale(sid))return;
+  wingerLeft=true;
+  addSysLine('「穎兒」已退出群組',false,false);
+  renderMembers();
   await pWait(620,sid,true);if(isStale(sid))return;
   startDM(sid);
 }
@@ -3932,9 +3941,9 @@ function ensureName(){
   const raw=$('nameinput').value.trim();
   if(!raw){
     $('namewarn').style.display='block';
-    $('namewarn').textContent='先輸入你嘅名（或者直接用預設「小明」）。';
-    $('nameinput').value='小明';
-    myName='小明';
+    $('namewarn').textContent='先輸入你嘅名（或者直接用預設「阿明」）。';
+    $('nameinput').value='阿明';
+    myName='阿明';
   }else{
     $('namewarn').style.display='none';
     myName=raw;
