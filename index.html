@@ -776,8 +776,29 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
 @keyframes gateCue{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(4px);opacity:1}}
 #gate-reset-note{display:none;margin-top:14px;padding:11px 13px;border-radius:12px;background:rgba(39,107,76,.28);border:1px solid rgba(95,201,138,.55);color:#c9f5da;font-size:13.5px;line-height:1.6;text-align:center}
 #gate-reset-note.show{display:block}
+
+/* === Round 2212 fixes === */
+#toast{z-index:200!important}
+#pushbanner{z-index:190!important;cursor:pointer}
+#ending{z-index:60!important}
+.choice.action-choice{opacity:1!important;background:#1d4e6e;border:1.5px solid #2aabee;color:#fff;font-weight:650}
+#planmodal{align-items:center;padding:calc(var(--sb) + 8px) 12px calc(58px + env(safe-area-inset-bottom))}
+#planmodal .modalbox{max-height:100%;height:min(100%,760px)}
+#planmodal .plan-scroll{flex:1 1 auto;min-height:0}
+#planmodal .plan-pills.ev-grid{gap:5px}
+#planmodal .plan-pills.ev-grid .plan-pill{padding:6px 9px;font-size:12px;line-height:1.3}
+#plan-warn{position:sticky;bottom:0;background:#16222f;padding:7px 2px;z-index:2}
+.plan-scroll-hint{position:relative;z-index:3;background:transparent}
+.dos-ev-item{overflow:hidden;overflow-wrap:anywhere}
+.redact-bar{display:inline-block;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+#endings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ending-card{min-width:0;overflow:hidden}
+.ending-card-top{flex-direction:column;gap:3px}
+.ending-card-title{word-break:keep-all;overflow-wrap:anywhere}
+.tampered-bubble{cursor:pointer;outline:1px dashed rgba(243,217,138,.55);outline-offset:2px}
+#members:empty,#gsub:empty,#mcount:empty{display:none}
 </style>
-<!-- build-marker: ar-20270101-2121-h3n7 -->
+<!-- build-marker: ar-20270101-2212-k8w3 -->
 </head>
 <body>
 <div id="phone">
@@ -894,7 +915,7 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
     <div class="avatar" id="chat-avatar">1A</div>
     <div class="t">
       <div class="name" id="chat-group-name">1A 班群（冇老師）</div>
-      <div class="sub" id="members">21 位成員</div>
+      <div class="sub" id="members">群組</div>
     </div>
   </header>
 
@@ -1067,14 +1088,14 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
     <div class="gtop"><button class="gback" data-close aria-label="返回">‹</button></div>
     <div class="gava" id="group-avatar">1A</div>
     <div class="gname" id="group-name">1A 班群（冇老師）</div>
-    <div class="gsub" id="gsub">群組 · 21位成員</div>
+    <div class="gsub" id="gsub">群組</div>
     <div class="gactions">
       <div class="gact" data-act="通話"><i>📞</i>通話</div>
       <div class="gact" data-act="動態"><i>◎</i>動態</div>
       <div class="gact" data-act="搜尋"><i>⌕</i>搜尋</div>
     </div>
     <div class="gtabs"><div class="gtab on" data-page="members">成員</div><div class="gtab" data-page="media">媒體</div><div class="gtab" data-page="settings">設定</div></div>
-    <div id="page-members"><div class="mcount" id="mcount">21位成員</div><div id="memberlist"></div></div>
+    <div id="page-members"><div class="mcount" id="mcount">成員</div><div id="memberlist"></div></div>
     <div class="tabpage" id="page-media"><div id="media-empty">未有媒體。<br>相片、影片同檔案會顯示喺呢度。</div><div id="media-grid" style="display:none"></div></div>
     <div class="tabpage" id="page-settings">
       <div class="setrow"><span>對話節奏</span><div class="pace-pills" id="set-pace"><button type="button" class="pace-pill" data-pace="slow">慢速</button><button type="button" class="pace-pill on" data-pace="normal">標準</button><button type="button" class="pace-pill" data-pace="fast">快速</button></div></div>
@@ -1229,7 +1250,7 @@ tr.evidence-hit td{background:#4a3d14!important;color:#ffe9a8!important}
   <div id="planmodal" class="modal">
     <div class="modalbox" style="text-align:left">
       <h2 style="font-size:16.5px;margin-bottom:4px">最終決定：聽日做咩</h2>
-      <p style="margin-bottom:10px;font-size:12.5px">呢個決定唔使喺班群講。你自己諗清楚聽日點做就得。七項證物同星期一預寫紀錄都揀得，憑證要本局查過先用得，檔案紀錄唔代替本局查證。</p>
+      <p style="margin-bottom:10px;font-size:12.5px">呢個決定唔使喺班群講。你自己諗清楚聽日點做就得。七項證物同星期一預寫紀錄都揀得，憑證要本局查過先用得，檔案紀錄唔代替本局查證；「完整查證」預先查好嘅證物，例外當本局已查。</p>
       <div class="plan-scroll" id="plan-scroll">
       <div class="plan-group">
         <label>1. 聽朝由邊度返課室？</label>
@@ -1719,7 +1740,7 @@ let photoInfoChecked=false,memoRead=false,momAsked=false,momSharedInGroup=false,
 let hwPhotoSent=false;
 let attCompareUnlocked=false,hwCompareUnlocked=false,tamperReviewActive=false;
 let attPairMode=false,attPickedRows=[];
-let resistScore=0,battery=87,lastSpeaker='',hintTimer=null,recentApps=['訊息'],dialogueBusy=0;
+let resistScore=0,battery=87,batteryPenalty=0,lastSpeaker='',hintTimer=null,recentApps=['訊息'],dialogueBusy=0;
 let finaleStarted=false,finaleWasResistant=false,finaleChoicesShown=false,guardActive=false,horrorLevel=0;
 let dmStarted=false,dmDone=false,dmUnread=0,dmScore=0,dmPlan='',dmGroupReacted=false;
 let momUnread=0,momAskedReady=false,momLastSpeaker='';
@@ -1819,7 +1840,7 @@ function drainPushQueue(){
   $('pushbanner').classList.add('show');
   item.isDark?SFX.dmAlert():SFX.notify();
   clearTimer(pushTimer);
-  pushTimer=sched(hidePush,4500);
+  pushTimer=sched(hidePush,9000);
 }
 function hidePush(){
   clearTimer(pushTimer);pushTimer=null;
@@ -1841,9 +1862,10 @@ $('pushbanner').addEventListener('touchend',e=>{
   if(e.changedTouches[0].clientY-pushTouchY<-22)hidePush();
 },{passive:true});
 $('pushbanner').onclick=e=>{
-  if(e.target.closest('#pb-close')||uiLocked)return;
+  if(e.target.closest('#pb-close'))return;
   const target=pushTarget;hidePush();
-  if(!target||activeLayers.includes(target))return;
+  if(!target)return;
+  if(activeLayers.includes(target)){closeAllLayers();openLayer(target);return}
   const closed=closeAllLayers();
   if(triggerFinaleIfReady(closed))return;
   openLayer(target);
@@ -1863,7 +1885,7 @@ function clearToast(){
 }
 function drainToast(){
   if(toastActive||!toastQueue.length)return;
-  if(pushActive||document.querySelector('.modal.open,#photoview.open,#ending.open')){sched(drainToast,700);return}
+  if(pushActive||document.querySelector('#ending.open')){sched(drainToast,700);return}
   const item=toastQueue.shift();toastActive=true;
   const el=$('toast');el.textContent=item.t;el.classList.add('show');
   clearTimer(toastTimer);
@@ -1923,7 +1945,14 @@ function setBattery(v){
   battery=Math.max(0,Math.min(100,Math.round(v)));
   syncClock();
 }
+function syncBatteryFromClock(){
+  const elapsed=Math.max(0,clockMin-(16*60+2));
+  const normal=Math.max(40,87-elapsed);
+  battery=Math.max(0,Math.min(87,normal-batteryPenalty));
+  syncClock();
+}
 async function drainBatteryToZero(sid){
+  batteryPenalty=999;
   const start=battery;
   const steps=[...new Set([0.8,0.6,0.4,0.24,0.12,0].map(f=>Math.round(start*f)))].filter(v=>v<start);
   for(const v of steps){
@@ -1969,7 +1998,8 @@ function renderDossier(){
   $('dossier-sub').textContent='最高機密 · 檔案已解密';
   const evRow=(key,title,body)=>{
     const ok=!!arch[key];
-    return `<div class="dos-ev-item ${ok?'got':'redacted'}"><div class="dos-ev-title">${ok?'✓ ':''}${ok?title:'<span class="redact-bar">████████████</span>'}</div><div>${ok?body:'<span class="redact-bar">████████████████████████████</span>'}</div></div>`;
+    const label=title.split('：')[0];
+    return `<div class="dos-ev-item ${ok?'got':'redacted'}"><div class="dos-ev-title">${ok?'✓ '+title:label+'：<span class="redact-bar">████████</span>'}</div><div>${ok?body:'<span class="redact-bar">████████████████</span>'}</div></div>`;
   };
   const evidenceHtml=`
     <div class="dossier-card">
@@ -2057,14 +2087,14 @@ $('reset-confirm-btn').onclick=()=>{
   $('endings-modal').classList.remove('open');
 
   dialogueBusy=0;
-  clockMin=16*60+2;msgTickCount=0;dmStartClockMin=0;battery=87;horrorLevel=0;
+  clockMin=16*60+2;msgTickCount=0;dmStartClockMin=0;battery=87;batteryPenalty=0;horrorLevel=0;
   ghostJoined=false;ghostRemoveTried=false;ghostChoicesShown=false;ghostTimer=null;wingerLeft=false;
   noticeRead=false;investigate=0;endingArmed=false;attAnomalyShown=false;mondayInspected=false;
   attBadgeSeenStage=0;hwBadgeSeenStage=0;batteryWarned2=false;batteryWarned3=false;
   photoInfoChecked=false;memoRead=false;momAsked=false;momSharedInGroup=false;tamperOccurred=false;gaslightSpotted=false;
   hwPhotoSent=false;attCompareUnlocked=false;hwCompareUnlocked=false;tamperReviewActive=false;
   attPairMode=false;attPickedRows=[];resistScore=0;lastSpeaker='';recentApps=['訊息'];
-  finaleStarted=false;finaleWasResistant=false;finaleChoicesShown=false;planWrongCount=0;lastPlan=null;planCancelled=false;planState.gate='';planState.time='';planState.witness='';planState.ev='';setCorruption(0);memoWrongCount=0;attitudeHostile=0;attitudeRetreat=0;adminGranted=false;attForwarded=false;hwForwarded=false;script9Started=false;presetEvidence=false;script5Done=false;
+  finaleStarted=false;finaleWasResistant=false;finaleChoicesShown=false;planWrongCount=0;lastWrongPlanKey='';lastPlan=null;planCancelled=false;planState.gate='';planState.time='';planState.witness='';planState.ev='';setCorruption(0);memoWrongCount=0;attitudeHostile=0;attitudeRetreat=0;adminGranted=false;attForwarded=false;hwForwarded=false;script9Started=false;presetEvidence=false;script5Done=false;
   dmStarted=false;dmDone=false;dmUnread=0;dmScore=0;dmPlan='';dmGroupReacted=false;
   momUnread=0;momAskedReady=false;momLastSpeaker='';momPreview='今晚返唔返嚟食飯？煲咗老火湯';momPreviewTime='14:20';
   crossAtt=false;crossHw=false;dmLastSpeaker='';
@@ -2116,9 +2146,8 @@ function tick(force=false){
   msgTickCount++;
   if(force||msgTickCount%3===0){
     clockMin+=1;
-    /* 正常耗電：時鐘每行1分鐘跌1%，下限40%，唔會自己跌到0 */
-    if(battery>40)battery=Math.max(40,battery-1);
-    syncClock();
+    /* 正常耗電：跟遊戲時鐘計，每行1分鐘跌1%，下限40%，唔會自己跌到0 */
+    syncBatteryFromClock();
   }
   return nowStr();
 }
@@ -2161,7 +2190,7 @@ function syncRunUI(){
     $('memo-anom-prev').textContent=momAsked?'已上鎖 · 阿媽話你嗰朝寫低咗啲嘢——密碼係第一次唔對路嗰朝嘅日期':'已上鎖 · 提示：第一次唔對路嗰朝，你自己定嘅日子';
   }else{
     $('memo-anom-title').textContent='🔒 加密備忘錄';
-    $('memo-anom-prev').textContent='系統已加密（暫無可參考提示）';
+    $('memo-anom-prev').textContent=investigate>=1?'已上鎖 · 先查出席、功課同通告；密碼同第一次唔對路嗰朝有關':'系統已加密（暫無可參考提示）';
   }
 
   const pBtn=$('att-pair-btn'),pSt=$('att-pair-status');
@@ -2205,11 +2234,11 @@ function updateClueTracker(){
   const items=[
     {label:'《通告一》規則',hint:'校網入面，有啲嘢等緊你簽',run:noticeRead,archived:!!arch.noticeRead,open:()=>{openLayer('noticesheet');highlightTarget($('notice-sign-btn'),'《通告一》簽署掣喺呢度')}},
     {label:'示範相來源',hint:'有張相，唔係你影嘅',run:photoInfoChecked,archived:!!arch.photoInfoChecked,open:()=>{openLayer('albumsheet');highlightTarget($('album-hidden-hw'),'隱藏相片喺呢度')}},
-    {label:'07:20 加密備忘錄',hint:'你寫低過啲嘢，而家鎖咗',run:memoRead,archived:!!arch.memoRead,open:()=>{openLayer('memosheet');highlightTarget($('memo-anomaly'),'加密備忘錄喺呢度')}},
+    {label:'07:20 加密備忘錄',hint:'星期五朝早寫低嗰篇鎖咗；密碼同第一次唔對路嗰朝有關',run:memoRead,archived:!!arch.memoRead,open:()=>{openLayer('memosheet');highlightTarget($('memo-anomaly'),'加密備忘錄喺呢度')}},
     {label:'出席紀錄配對',hint:'兩日嘅紀錄，好似撞埋一齊',run:crossAtt,archived:!!arch.crossAtt,open:()=>{openLayer('sheet');highlightAttPair()}},
     {label:'功課筆跡疊圖',hint:'兩份字跡，疊埋會睇到啲嘢',run:crossHw,archived:!!arch.crossHw,open:()=>{openLayer('hwsheet');highlightTarget($('hwcompare-card'),'筆跡疊圖喺呢度')}},
     {label:'阿媽證詞',hint:'屋企嗰邊，有人見過「你」出門',run:momAsked,archived:!!arch.momAsked,open:()=>openLayer('momsheet')},
-    {label:'群組訊息殘留',hint:'改過嘅說話，碌返上去仲有痕',run:gaslightSpotted,archived:!!arch.gaslightSpotted,open:()=>gotoResidual()}
+    {label:'群組訊息殘留',hint:'碌返上改寫嗰段，點開標住「已更新」嘅氣泡',run:gaslightSpotted,archived:!!arch.gaslightSpotted,open:()=>gotoResidual()}
   ];
   items.forEach(it=>{it.got=it.run||it.archived});
   const listEl=$('ct-list');listEl.textContent='';
@@ -2234,7 +2263,7 @@ function updateClueTracker(){
   $('hwcmp-tag').textContent=hwDone?'已核對':'疊圖比對';
   $('hwcmp-tag').classList.toggle('tag-done',hwDone);
   const runCnt=items.filter(it=>it.run).length,archCnt=items.filter(it=>it.archived).length;
-  $('home-clue-sub').textContent=(presetEvidence?'預先查好 ':'本局已查 ')+runCnt+'/7 · 檔案已記錄 '+archCnt+'/7（部署要本局查過）';
+  $('home-clue-sub').textContent=(presetEvidence?'預先查好 ':'本局已查 ')+runCnt+'/7 · 檔案已記錄 '+archCnt+'/7（部署要本局查過；完整查證預先查好例外）';
   syncRunUI();
 }
 
@@ -2272,7 +2301,7 @@ function gotoResidual(){
 function setGroupSubTyping(text,isGhost=false){
   const el=$('members');
   if(!text){
-    el.textContent=getMemberCount()+' 位成員';
+    el.textContent='群組';
     el.classList.remove('typing-status','ghost-status');
   }else{
     el.textContent=text;
@@ -2359,15 +2388,15 @@ function addMsg(who,text,me,customTime=null,silent=false,fwdInfo=null){
   groupPreview=(me?'你：':(who?who+'：':''))+text;groupPreviewTime=ts;updateChatList();
   return b;
 }
-function addGhostGroupMsg(text,trackGhost=true){
+function addGhostGroupMsg(text,trackGhost=true,customTime=null){
   const row=document.createElement('div');row.className='row fadein';
   const a=document.createElement('div');a.className='mini ghost-ava';a.innerHTML=SVG_GHOST_AVATAR;row.appendChild(a);
   const b=document.createElement('div');b.className='bubble ghost-bubble';
-  b.innerHTML=`<div class="msgtext">${escHtml(text)}</div><div class="meta">${tick()}</div>`;
+  b.innerHTML=`<div class="msgtext">${escHtml(text)}</div><div class="meta">${customTime||tick()}</div>`;
   row.appendChild(b);chat.appendChild(row);
   if(trackGhost)ghostGroupEls.push(row);
   SFX.dmAlert();lastSpeaker='';scrollToBottom(chat);
-  groupPreview='[無名稱帳號]：'+text;groupPreviewTime=nowStr();updateChatList();
+  groupPreview='[無名稱帳號]：'+text;groupPreviewTime=customTime||nowStr();updateChatList();
   return row;
 }
 function addSysLine(text,warn=false,trackGhost=false){
@@ -2468,12 +2497,12 @@ function makeChoiceBtn(c,box){
   return btn;
 }
 function setChoices(list){
-  const delay=skipBurst?0:420;
   skipBurst=false;syncSkipBtn();
   $('preset').style.display='none';
   const box=$('choices');box.textContent='';box.classList.remove('show');
   list.forEach(c=>box.appendChild(makeChoiceBtn(c,box)));
-  sched(()=>{if(box.children.length)box.classList.add('show');syncSkipBtn()},delay);
+  box.classList.add('show','arming');syncSkipBtn();
+  sched(()=>box.classList.remove('arming'),120);
   syncChoicesOverflow('choices','choices-wrap');
   scrollToBottom(chat);
 }
@@ -2529,7 +2558,7 @@ function updateGuidanceUI(){
   $('badge-notice').classList.remove('show');
   const _hd=hintsOn();
   const _setDot=(id,on)=>{const d=$(id);if(d)d.classList.toggle('show',!!(_hd&&on))};
-  _setDot('hint-att',(!crossAtt||!attForwarded)&&investigate>=1);
+  _setDot('hint-att',!crossAtt&&investigate>=1);
   _setDot('hint-dock-memo',!memoRead&&investigate>=1);
   _setDot('hint-hw',!crossHw&&investigate>=1);
   _setDot('hint-notice',!noticeRead&&investigate>=1);
@@ -2589,6 +2618,7 @@ function openLayer(id){
   if(id==='momsheet'){momUnread=0;updateChatList();updateGuidanceUI();scrollToBottom($('momchat'))}
   if(id==='chatlist')updateChatList();
   if(id==='memosheet')updateClueTracker();
+  if(['home','noticesheet','albumsheet','memosheet'].includes(id))updateGuidanceUI();
   if(id==='albumsheet')syncRunUI();
   if(id==='settsheet'){syncSoundUI();syncHintsToggleUI();syncClock()}
   if(id==='photoview'){
@@ -2640,11 +2670,10 @@ function updateChatList(){
 
 /* === 成員表 === */
 function renderMembers(){
-  const count=getMemberCount();
-  $('mcount').textContent=count+'位成員';
-  $('gsub').textContent='群組 · '+count+'位成員';
+  $('mcount').textContent='成員';
+  $('gsub').textContent='群組';
   if(!$('members').classList.contains('typing-status')&&!$('members').classList.contains('ghost-status')){
-    $('members').textContent=count+' 位成員';
+    $('members').textContent='群組';
   }
   const el=$('memberlist');el.textContent='';
   const mk=(n,sub,admin,eerieSub=false)=>{
@@ -2836,7 +2865,7 @@ $('album-hidden-hw').onclick=()=>{
 document.querySelectorAll('.memo-note').forEach(el=>el.onclick=async()=>{
   if(el.id==='memo-anomaly'&&!memoRead){
     if(!(attCompareUnlocked&&hwCompareUnlocked&&noticeRead)){
-      toast('備忘錄已上鎖',1800,true);
+      toast('備忘錄已上鎖——先查出席、功課同通告，先諗得返密碼',2600,true);
       return;
     }
     const pw=await inPrompt('備忘錄已上鎖，請輸入 4 位日期密碼','例如：MMDD',momAsked?'提示：阿媽話你出門之前寫低咗啲嘢——密碼係第一次唔對路嗰朝嘅日期，唔係寫低嗰日（MMDD）':(memoWrongCount>=2?'提示：第一次覺得唔對路嗰朝嘅日期（MMDD），唔係今日，亦唔係星期五。':'提示：第一次唔對路嗰朝，你自己定嘅日子（MMDD）'));
@@ -3703,7 +3732,7 @@ function dmSetChoices(list){
     };
     box.appendChild(btn);
   });
-  sched(()=>box.classList.remove('arming'),300);
+  sched(()=>box.classList.remove('arming'),100);
   syncChoicesOverflow('dmchoices','dmchoices-wrap');
   scrollToBottom($('dmchat'));
 }
@@ -3912,7 +3941,7 @@ function investigationScore(){
 async function finale(sid){
   if(finaleStarted&&sid===gameSession&&finaleChoicesShown)return;
   finaleStarted=true;finaleChoicesShown=true;investigate=0;updateGuidanceUI();setHint('');
-  planWrongCount=0;setCorruption(0); /* 電量唔重置，保留一路傾落嚟跌剩嘅數 */
+  planWrongCount=0;lastWrongPlanKey='';setCorruption(0); /* 電量唔重置，保留一路傾落嚟跌剩嘅數 */
   finaleWasResistant=resistScore>=2;
   await say('阿朗','真係寫咗側門 07:42？明明聽日先星期一……',0,480);
   await say('浩然','點解全班得你一個有紀錄……',0,440);
@@ -4137,6 +4166,8 @@ async function startTrueEndingFlow(){
 $('true-entry-btn').onclick=startTrueEndingFlow;
 async function triggerTrueEnding(sid,citedNotice=false,forceUnlocked=false){
   setDraft('');uiLocked=true;
+  /* 入真結局前重置乾淨：唔帶住0%電量同崩壞畫面入去 */
+  clockMin=16*60+28;batteryPenalty=0;battery=61;setCorruption(0);setHorror(0);syncClock();
   if(!forceUnlocked&&getNormalCount(loadEndings())<4){
     await triggerEnding1(sid,'missing');
     return;
@@ -4165,7 +4196,7 @@ ${clueLine}子晴望住我，叫返我個名。阿朗跟住叫，成班人跟住
 
 /* === 破案行動部署彈窗 === */
 const planState={gate:'',time:'',witness:'',ev:''};
-let lastPlan=null,planCancelled=false;
+let lastPlan=null,planCancelled=false,lastWrongPlanKey='';
 function makePlanReceipt(note){
   const p=lastPlan||{gate:'side',time:'0742',witness:'alone',ev:''};
   const gateText=p.gate==='front'?'正門':'側門 #S-02';
@@ -4228,9 +4259,11 @@ function renderPlanModal(){
     sc.onscroll=syncHint;sched(syncHint,80);
   }
 }
+function planKey(){return [planState.gate,planState.time,planState.witness,planState.ev].join('|')}
 function updatePlanSubmit(){
   const ready=!!(planState.gate&&planState.time&&planState.witness&&planState.ev);
-  $('plan-submit-btn').disabled=!ready;
+  const sameWrong=ready&&planWrongCount>0&&planKey()===lastWrongPlanKey;
+  $('plan-submit-btn').disabled=!ready||sameWrong;
   $('plan-submit-btn').textContent='就咁決定';
   const w=$('plan-warn');
   if(planState.gate==='front'&&planState.witness==='class'&&!noticeRead){
@@ -4239,6 +4272,8 @@ function updatePlanSubmit(){
     w.textContent='+852 知道你聽朝會返嚟。';
   }else if(planState.ev==='photo'||planState.ev==='residual'){
     w.textContent='呢樣證物係真嘅，但未必說服到同學陪你搏。';
+  }else if(sameWrong){
+    w.textContent='同上次一模一樣——改少少先再決定，唔好原封不動。';
   }else if(planWrongCount>0){
     w.textContent='部機閃咗一下，好似有嘢聽到你改主意。';
   }else{
@@ -4258,6 +4293,7 @@ function updatePlanSubmit(){
 });
 $('plan-submit-btn').onclick=async()=>{
   const {gate,time,witness,ev}=planState;
+  if(planWrongCount>0&&planKey()===lastWrongPlanKey){toast('同上次一模一樣，改少少先再決定',2400,true);return}
   closeLayer('planmodal');
   $('choices').classList.remove('show');
   $('preset').style.display='flex';
@@ -4269,16 +4305,17 @@ $('plan-submit-btn').onclick=async()=>{
   const correct=gate==='front'&&time==='0742'&&witness==='class'&&(ev==='notice'||ev==='att_pair');
   await runScene(async sid=>{
     if(!correct){
+      lastWrongPlanKey=[gate,time,witness,ev].join('|');
       planWrongCount++;
       setCorruption(planWrongCount);
       triggerGlitch();
       if(typeof vibrateEnabled!=='undefined'&&vibrateEnabled&&navigator.vibrate)navigator.vibrate(planWrongCount>=3?[80,60,80,60,120]:(planWrongCount===2?[40,50,40]:40));
       if(planWrongCount<3){
-        setBattery(battery-18); /* 試錯額外扣18% */
+        batteryPenalty+=18;syncBatteryFromClock(); /* 試錯額外扣18% */
         if(planWrongCount===1){
-          toast('+852 私訊：你改主意嗰陣，我聽到。',3800,true);
+          toast('+852 私訊：你改主意嗰陣，我聽到。部機電量跌咗一截。',3800,true);
         }else{
-          toast('+852 私訊：再改落去，我就坐定你個位。',3800,true);
+          toast('+852 私訊：再改落去，我就坐定你個位。電量又跌咗一截。',3800,true);
         }
         await pWait(1100,sid,true);
         if(isStale(sid))return;
@@ -4300,6 +4337,8 @@ $('plan-submit-btn').onclick=async()=>{
       await triggerEnding1(sid,'alone');
     }else if(ev!=='notice'&&ev!=='att_pair'){
       await triggerEnding1(sid,'unconvinced');
+    }else if(!correct||planWrongCount>=3){
+      await triggerEnding1(sid,'missing');
     }else{
       await triggerTrueEnding(sid,ev==='notice');
     }
@@ -4412,7 +4451,7 @@ function seedFinaleHistory(){
   const m2=b2.querySelector('.meta');if(m2){const st=document.createElement('span');st.className='sync-tag';st.textContent='已更新';m2.prepend(st)}
   addMsg(myName,'我星期五有返學',true,'16:16',true);
   addSysLine('「+852」已透過群組連結加入',false,false);
-  addGhostGroupMsg('我喺側門',false);
+  addGhostGroupMsg('我喺側門',false,'16:17');
   addMsg('子晴','我管理列表見唔到佢……點解我踢唔到佢？',false,'16:18',true);
   addSysLine('— 紀錄已被修改 —',false,false);
   addMsg('阿朗','你頭先靜咗一陣，冇事呀嘛？',false,'16:25',true);
@@ -4452,7 +4491,7 @@ function resetAndStart(mode='normal'){
   $('namegate').style.display='none';
 
   dialogueBusy=0;
-  clockMin=16*60+2;msgTickCount=0;dmStartClockMin=0;battery=87;horrorLevel=0;
+  clockMin=16*60+2;msgTickCount=0;dmStartClockMin=0;battery=87;batteryPenalty=0;horrorLevel=0;
   ghostJoined=false;ghostRemoveTried=false;ghostChoicesShown=false;ghostTimer=null;wingerLeft=false;
   noticeRead=false;investigate=0;endingArmed=false;attAnomalyShown=false;mondayInspected=false;
   attBadgeSeenStage=0;hwBadgeSeenStage=0;batteryWarned2=false;batteryWarned3=false;
@@ -4461,7 +4500,7 @@ function resetAndStart(mode='normal'){
   attCompareUnlocked=false;hwCompareUnlocked=false;tamperReviewActive=false;
   attPairMode=false;attPickedRows=[];
   resistScore=0;lastSpeaker='';recentApps=['訊息'];
-  finaleStarted=false;finaleWasResistant=false;finaleChoicesShown=false;planWrongCount=0;lastPlan=null;planCancelled=false;planState.gate='';planState.time='';planState.witness='';planState.ev='';setCorruption(0);memoWrongCount=0;attitudeHostile=0;attitudeRetreat=0;adminGranted=false;attForwarded=false;hwForwarded=false;script9Started=false;presetEvidence=false;script5Done=false;
+  finaleStarted=false;finaleWasResistant=false;finaleChoicesShown=false;planWrongCount=0;lastWrongPlanKey='';lastPlan=null;planCancelled=false;planState.gate='';planState.time='';planState.witness='';planState.ev='';setCorruption(0);memoWrongCount=0;attitudeHostile=0;attitudeRetreat=0;adminGranted=false;attForwarded=false;hwForwarded=false;script9Started=false;presetEvidence=false;script5Done=false;
   dmStarted=false;dmDone=false;dmUnread=0;dmScore=0;dmPlan='';dmGroupReacted=false;
   momUnread=0;momAskedReady=false;momLastSpeaker='';momPreview='今晚返唔返嚟食飯？煲咗老火湯';momPreviewTime='14:20';
   crossAtt=false;crossHw=false;dmLastSpeaker='';
@@ -4485,14 +4524,14 @@ function resetAndStart(mode='normal'){
   renderMembers();renderAtt();updateChatList();updateGuidanceUI();
 
   if(mode==='tamper'){
-    clockMin=16*60+12;battery=77;syncClock();
+    clockMin=16*60+12;batteryPenalty=0;battery=77;syncClock();
     attCompareUnlocked=true;hwCompareUnlocked=true;
     setHorror(1);addPhoto('子晴',true,'16:08');
     armMomAsk(true);
     runScene(sid=>script9(sid));
     toast('已跳至 16:12 群組對話');
   }else if(mode==='dm'){
-    clockMin=16*60+18;battery=71;syncClock();
+    clockMin=16*60+18;batteryPenalty=0;battery=71;syncClock();
     tamperOccurred=true;ghostJoined=true;ghostRemoveTried=true;
     attCompareUnlocked=true;hwCompareUnlocked=true;setHorror(1);
     armMomAsk(true);
@@ -4501,7 +4540,7 @@ function resetAndStart(mode='normal'){
     startDM(gameSession);
     toast('已跳至 16:18 陌生號碼');
   }else if(mode==='finale'||mode==='finale_full'){
-    clockMin=16*60+28;battery=61;batteryWarned2=true;batteryWarned3=true;syncClock();
+    clockMin=16*60+28;batteryPenalty=0;battery=61;batteryWarned2=true;batteryWarned3=true;syncClock();
     tamperOccurred=true;dmStarted=true;dmDone=true;dmGroupReacted=true;
     attCompareUnlocked=true;hwCompareUnlocked=true;endingArmed=true;
     seedFinaleHistory();
@@ -4535,7 +4574,7 @@ $('replay').onclick=()=>{
   $('navbar').style.display='none';
   $('namegate').style.display='flex';
   dialogueBusy=0;uiLocked=false;skipBurst=false;setCorruption(0);
-  clockMin=16*60+2;battery=87;setHorror(0);syncClock();
+  clockMin=16*60+2;batteryPenalty=0;battery=87;setHorror(0);syncClock();
   syncHintsToggleUI();
   updateGateProgress();
 };
