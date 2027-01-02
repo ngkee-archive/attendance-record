@@ -2245,13 +2245,13 @@ function updateClueTracker(){
   const arch=(savedState&&savedState.archive)||{};
   const stuck=guidanceStuck();
   const items=[
-    {label:'《通告一》規則',hint:'有份通告，你未認真睇。',run:noticeRead,archived:!!arch.noticeRead,open:hl=>{openLayer('noticesheet');if(hl)highlightTarget($('notice-sign-btn'))}},
-    {label:'示範相來源',hint:'相簿入面，有啲唔屬於你嘅嘢。',run:photoInfoChecked,archived:!!arch.photoInfoChecked,open:hl=>{openLayer('albumsheet');if(hl)highlightTarget($('album-hidden-hw'))}},
-    {label:'07:20 加密備忘錄',hint:'鎖住嗰篇，係你自己寫嘅？',run:memoRead,archived:!!arch.memoRead,open:hl=>{openLayer('memosheet');if(hl)highlightTarget($('memo-anomaly'))}},
-    {label:'出席紀錄配對',hint:'兩日，同一時間。',run:crossAtt,archived:!!arch.crossAtt,open:hl=>{openLayer('sheet');if(hl)highlightAttPair()}},
-    {label:'功課筆跡疊圖',hint:'兩份字跡。',run:crossHw,archived:!!arch.crossHw,open:hl=>{openLayer('hwsheet');if(hl)highlightTarget($('hwcompare-card'))}},
-    {label:'阿媽證詞',hint:'屋企嗰邊。',run:momAsked,archived:!!arch.momAsked,open:()=>openLayer('momsheet')},
-    {label:'群組訊息殘留',hint:'有啲說話俾人改過。',run:gaslightSpotted,archived:!!arch.gaslightSpotted,open:hl=>gotoResidual(hl)}
+    {label:'《通告一》規則',hint:'',run:noticeRead,archived:!!arch.noticeRead,open:hl=>{openLayer('noticesheet');if(hl)highlightTarget($('notice-sign-btn'))}},
+    {label:'示範相來源',hint:'',run:photoInfoChecked,archived:!!arch.photoInfoChecked,open:hl=>{openLayer('albumsheet');if(hl)highlightTarget($('album-hidden-hw'))}},
+    {label:'07:20 加密備忘錄',hint:'',run:memoRead,archived:!!arch.memoRead,open:hl=>{openLayer('memosheet');if(hl)highlightTarget($('memo-anomaly'))}},
+    {label:'出席紀錄配對',hint:'',run:crossAtt,archived:!!arch.crossAtt,open:hl=>{openLayer('sheet');if(hl)highlightAttPair()}},
+    {label:'功課筆跡疊圖',hint:'',run:crossHw,archived:!!arch.crossHw,open:hl=>{openLayer('hwsheet');if(hl)highlightTarget($('hwcompare-card'))}},
+    {label:'阿媽證詞',hint:'',run:momAsked,archived:!!arch.momAsked,open:()=>openLayer('momsheet')},
+    {label:'群組訊息殘留',hint:'',run:gaslightSpotted,archived:!!arch.gaslightSpotted,open:hl=>gotoResidual(hl)}
   ];
   items.forEach(it=>{it.got=it.run||it.archived});
   const listEl=$('ct-list');listEl.textContent='';
@@ -4185,16 +4185,16 @@ function renderPlanModal(){
   });
   const evWrap=$('plan-ev');evWrap.textContent='';
   const arch=(savedState&&savedState.archive)||{};
-  const runTag=(run,archived)=>run?(presetEvidence?'（預先整理好）':'（今日查過）'):(archived?'（之前記低，今日未查——今日查過先用得）':'（未查）');
+  const runTag=(run,archived)=>run?(presetEvidence?'（預先整理好）':'（今日查過）'):(archived?'（之前記低）':'（未查）');
   const evList=[
     {id:'att',label:'星期一預寫紀錄（11/17）'+(mondayInspected?runTag(true,false):'（未查——去出席紀錄點星期一嗰行核對）'),ok:mondayInspected},
-    {id:'notice',label:'校園通告一'+(noticeRead?'（已簽署，'+(presetEvidence?'預先整理好':'今日查過')+'）':runTag(false,arch.noticeRead)),ok:noticeRead},
-    {id:'att_pair',label:'雙日側門配對（11/12＋11/14）'+runTag(crossAtt,arch.crossAtt),ok:crossAtt},
-    {id:'hw',label:'功課疊圖（筆跡重疊）'+runTag(crossHw,arch.crossHw),ok:crossHw},
-    {id:'memo',label:'07:20 加密備忘錄'+runTag(memoRead,arch.memoRead),ok:memoRead},
-    {id:'mom',label:'阿媽證詞'+runTag(momAsked,arch.momAsked),ok:momAsked},
-    {id:'photo',label:'示範相來源'+runTag(photoInfoChecked,arch.photoInfoChecked),ok:photoInfoChecked},
-    {id:'residual',label:'群組訊息殘留'+runTag(gaslightSpotted,arch.gaslightSpotted),ok:gaslightSpotted}
+    {id:'notice',label:'校園通告一'+(noticeRead?'（已簽署，'+(presetEvidence?'預先整理好':'今日查過')+'）':runTag(false,arch.noticeRead)),ok:noticeRead||arch.noticeRead},
+    {id:'att_pair',label:'雙日側門配對（11/12＋11/14）'+runTag(crossAtt,arch.crossAtt),ok:crossAtt||arch.crossAtt},
+    {id:'hw',label:'功課疊圖（筆跡重疊）'+runTag(crossHw,arch.crossHw),ok:crossHw||arch.crossHw},
+    {id:'memo',label:'07:20 加密備忘錄'+runTag(memoRead,arch.memoRead),ok:memoRead||arch.memoRead},
+    {id:'mom',label:'阿媽證詞'+runTag(momAsked,arch.momAsked),ok:momAsked||arch.momAsked},
+    {id:'photo',label:'示範相來源'+runTag(photoInfoChecked,arch.photoInfoChecked),ok:photoInfoChecked||arch.photoInfoChecked},
+    {id:'residual',label:'群組訊息殘留'+runTag(gaslightSpotted,arch.gaslightSpotted),ok:gaslightSpotted||arch.gaslightSpotted}
   ];
   evList.forEach(it=>{
     const b=document.createElement('button');
