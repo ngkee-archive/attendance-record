@@ -4214,7 +4214,7 @@ function renderPlanModal(){
         else if(it.id==='att'){showMondayAnomaly();openLayer('sheet');sched(()=>{const r=document.querySelector('.monday-row');if(r)highlightTarget(r)},200)}
         else if(it.id==='photo'){openLayer('albumsheet');highlightTarget($('album-hidden-hw'))}
         else if(it.id==='residual'){gotoResidual()}
-        toast('未查閱呢項證據',1800,true);
+        let rb=document.getElementById('back-to-ev');if(!rb){rb=document.createElement('button');rb.id='back-to-ev';rb.textContent='返回證物欄';rb.style.cssText='position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:90;background:#2aabee;color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:700';document.getElementById('phone').appendChild(rb)}rb.style.display='block';rb.onclick=()=>{rb.style.display='none';renderPlanModal()};
         return;
       }
       evWrap.querySelectorAll('.plan-pill').forEach(x=>x.classList.remove('on'));
